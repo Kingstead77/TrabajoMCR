@@ -1,0 +1,422 @@
+solid Mesa de trabajo
+facet normal -0 -0 -1
+ outer loop
+  vertex 1470 0 730
+  vertex 30 0 730
+  vertex 1470 30 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1470 30 730
+  vertex 30 0 730
+  vertex 30 30 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 970 730
+  vertex 30 30 730
+  vertex 0 30 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1470 970 730
+  vertex 0 30 730
+  vertex 30 970 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1470 1000 730
+  vertex 30 970 730
+  vertex 30 1000 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1470 1000 730
+  vertex 1470 970 730
+  vertex 30 970 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 30 730
+  vertex 1470 30 730
+  vertex 1500 970 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 970 730
+  vertex 1470 30 730
+  vertex 30 30 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 0 30 730
+  vertex 0 970 730
+  vertex 30 970 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 970 730
+  vertex 0 30 730
+  vertex 1470 970 730
+ endloop
+endfacet
+facet normal 0 0 1
+ outer loop
+  vertex 1500 1000 760
+  vertex 0 1000 760
+  vertex 1500 0 760
+ endloop
+endfacet
+facet normal 0 0 1
+ outer loop
+  vertex 1500 0 760
+  vertex 0 1000 760
+  vertex 0 0 760
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 1500 0 0
+  vertex 1500 0 760
+  vertex 1470 0 730
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 1470 0 0
+  vertex 1500 0 0
+  vertex 1470 0 730
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 0 0 0
+  vertex 30 0 730
+  vertex 0 0 760
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 0 0 0
+  vertex 30 0 0
+  vertex 30 0 730
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 30 0 730
+  vertex 1470 0 730
+  vertex 0 0 760
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 0 0 760
+  vertex 1470 0 730
+  vertex 1500 0 760
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 0 1000 0
+  vertex 0 1000 760
+  vertex 30 1000 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 30 1000 0
+  vertex 0 1000 0
+  vertex 30 1000 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 0 1000 760
+  vertex 1500 1000 760
+  vertex 30 1000 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 30 1000 730
+  vertex 1500 1000 760
+  vertex 1470 1000 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 1470 1000 730
+  vertex 1500 1000 760
+  vertex 1500 1000 0
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 1470 1000 0
+  vertex 1470 1000 730
+  vertex 1500 1000 0
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 970 0
+  vertex 1500 1000 0
+  vertex 1500 970 730
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 970 730
+  vertex 1500 1000 0
+  vertex 1500 1000 760
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 0 760
+  vertex 1500 970 730
+  vertex 1500 1000 760
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 0 760
+  vertex 1500 30 730
+  vertex 1500 970 730
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 0 760
+  vertex 1500 0 0
+  vertex 1500 30 730
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 1500 30 730
+  vertex 1500 0 0
+  vertex 1500 30 0
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 1000 0
+  vertex 0 970 730
+  vertex 0 1000 760
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 1000 0
+  vertex 0 970 0
+  vertex 0 970 730
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 970 730
+  vertex 0 30 730
+  vertex 0 1000 760
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 1000 760
+  vertex 0 30 730
+  vertex 0 0 760
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 0 760
+  vertex 0 30 730
+  vertex 0 0 0
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 0 0 0
+  vertex 0 30 730
+  vertex 0 30 0
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 1470 1000 0
+  vertex 1470 970 0
+  vertex 1470 1000 730
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 1470 1000 730
+  vertex 1470 970 0
+  vertex 1470 970 730
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 1500 970 730
+  vertex 1470 970 730
+  vertex 1500 970 0
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 1500 970 0
+  vertex 1470 970 730
+  vertex 1470 970 0
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 1470 30 0
+  vertex 1470 0 0
+  vertex 1470 30 730
+ endloop
+endfacet
+facet normal -1 -0 -0
+ outer loop
+  vertex 1470 30 730
+  vertex 1470 0 0
+  vertex 1470 0 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 1500 30 0
+  vertex 1470 30 0
+  vertex 1500 30 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 1500 30 730
+  vertex 1470 30 0
+  vertex 1470 30 730
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 30 1000 730
+  vertex 30 970 730
+  vertex 30 1000 0
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 30 1000 0
+  vertex 30 970 730
+  vertex 30 970 0
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 30 970 730
+  vertex 0 970 730
+  vertex 30 970 0
+ endloop
+endfacet
+facet normal -0 -1 -0
+ outer loop
+  vertex 30 970 0
+  vertex 0 970 730
+  vertex 0 970 0
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 30 30 730
+  vertex 30 0 730
+  vertex 30 30 0
+ endloop
+endfacet
+facet normal 1 0 0
+ outer loop
+  vertex 30 30 0
+  vertex 30 0 730
+  vertex 30 0 0
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 30 30 0
+  vertex 0 30 0
+  vertex 30 30 730
+ endloop
+endfacet
+facet normal 0 1 0
+ outer loop
+  vertex 30 30 730
+  vertex 0 30 0
+  vertex 0 30 730
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 970 0
+  vertex 1470 970 0
+  vertex 1500 1000 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 1000 0
+  vertex 1470 970 0
+  vertex 1470 1000 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 0 0
+  vertex 1470 0 0
+  vertex 1500 30 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 1500 30 0
+  vertex 1470 0 0
+  vertex 1470 30 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 30 970 0
+  vertex 0 970 0
+  vertex 30 1000 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 30 1000 0
+  vertex 0 970 0
+  vertex 0 1000 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 30 0 0
+  vertex 0 0 0
+  vertex 30 30 0
+ endloop
+endfacet
+facet normal -0 -0 -1
+ outer loop
+  vertex 30 30 0
+  vertex 0 0 0
+  vertex 0 30 0
+ endloop
+endfacet
+endsolid Mesa de trabajo
