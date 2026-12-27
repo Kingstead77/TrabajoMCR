@@ -1,9 +1,74 @@
 # WORKFLOW.md — Plan de implementación de la célula automatizada de abastecimiento
 
+> **Revisión 3 — 27/12/2026.** Se añade al principio el tablero de estado real de la estación. El resto del documento conserva el plan inicial y el registro histórico de avances; para saber qué existe y qué está verificado, rigen el tablero y el Registro de ejecución.
 > **Revisión 2 — 27/12/2026.** Actualizada tras la nueva versión del Word (27/12 10:05) y las decisiones del usuario (un controlador por robot, herramientas propias de cada robot como Smart Components, secuencia y agarre de tubos/varillas, generación de bandejas/cajas y temporización de 2 s).
 > **Fuentes:** `CÉLULA AUTOMATIZADA DE ABASTECIMIENTO.docx` (versión actual; sustituye a la anterior de 5 tipos de tubo y 11 piezas), `proyectoAbastecimiento.rsstn` + autosave/sesión abierta de RobotStudio 2026 (26.3.11844.1) y `Tema 7 MOD_CTRL_modelado_celulas_roboticas.pdf` (guía de configuración de RobotStudio; las diapositivas se rotulan internamente como TEMA 6).
 > **Propósito:** pasar del **layout actual** (geometría y elementos colocados, sin lógica) a una **célula simulada y verificable** que cumpla el funcionamiento del Word actualizado.
 > **Uso:** plan vivo. Las casillas se marcan a medida que se completan.
+
+
+## 0. TABLERO DE ESTADO ACTUAL — leer primero
+
+**Última verificación: 27/12/2026.** Este tablero resume exclusivamente lo comprobado en la estación. Una casilla marcada significa que el objeto existe y que se verificó su funcionamiento o su presencia en el PIM guardado; no significa que el flujo completo de la célula esté terminado.
+
+### 0.1 Archivos y qué representa cada uno
+
+| Archivo | Papel | Estado |
+|---|---|---|
+| `proyectoAbastecimiento.rsstn` | **Estación principal / entrega válida** | F1–F2 base y F3 tareas A, B, C y E. **D no está implementada** en este archivo. SHA-256 `D9FA1E570F205DC017ECD743645378AC5DB9F7C054DE54FF7C41DCCEFB1CA9E7`. |
+| `proyectoAbastecimiento_D_en_curso.rsstn` | Copia de trabajo del intento D | Solo infraestructura parcial: dos marcos y un CI sin lógica. **No es una solución funcional de D.** SHA-256 `59478BC0E8FFE315CE9132CA37BFE60E07C4DB1522445757680DE82CD8165E7B`. |
+| `WORKFLOW.md` | Plan vivo, estado y registro de pruebas | Este documento. |
+
+> **Limitación conocida de la estación principal:** las dos herramientas del robot de montaje (`SmartComponent_4` con la ventosa y `SmartComponent_5` con `garra_2`) están montadas temporalmente en el mismo flange del robot 2. Es la disposición de ensayo que sirvió para validar C; ambas aparecen superpuestas y **no existe intercambio dinámico**.
+
+### 0.2 Qué hay hecho en la estación principal
+
+- [x] **RobotStudio 2026 y RobotWare OmniCore 8.3.1** operativos.
+- [x] **Dos controladores virtuales:** `VC_Tubos` y `VC_Montaje`; se arrancaron sus motores y se ejecutó `Home` en ambos.
+- [x] **Variables y contadores RAPID persistentes** configurados en los controladores.
+- [x] **Sensores de barrera / estación lógica base:** `SmartComponent_2` con los cinco sensores y etiquetas verificados.
+- [x] **Modelos y piezas disponibles:** seis tubos, seis varillas, seis reposabrazos, cinco cojines, caja de cartón, planchas, garras, ventosa, soporte y demás geometría de la célula.
+- [x] **F3-A — Garra del robot de tubos:** `SmartComponent_3` (ID 7828) sobre robot 1 con `garra`, LineSensor, Attacher, Detacher y latch SR corregido. Validada dinámicamente con una varilla y con `TuboMetal_9`: con `diAttach=1` la pieza sigue al robot; con `diAttach=0` se libera y permanece inmóvil. El sensor no activa el latch cuando `diAttach=0`.
+- [x] **F3-B — Ventosa del robot de montaje:** `SmartComponent_4` (ID 7847) con `ventosa_4brazos`, lógica SR corregida y enlace `LineSensor -> Attacher.Child -> Detacher.Child`. Ensayo con `cajaCarton`: el sensor detecta la caja, `diAttach=1` activa `doAttached=1` y `diAttach=0` lo desactiva. El usuario confirmó que la sujeción con ventosa funciona correctamente.
+- [x] **F3-C — Garra del robot de montaje:** `SmartComponent_5` (ID 7864) con `garra_2`, LineSensor y lógica SR. Se normalizó la transform local de `garra_2` a identidad y el usuario validó el agarre/liberación con `reposabrazos_1`. En la estación principal figura en el flange mediante el Attachment 7873, en disposición de ensayo.
+- [x] **F3-E — Cinco planchas de madera reales:** `planchaMadera_2` … `planchaMadera_6` (ID 5243, 7875, 7877, 7879, 7881), creadas con Duplicar → Lineal → Mundo. Misma orientación y separación de 22 mm a lo largo de la normal local RowZ. Guardadas y verificadas en el PIM. No incluye todavía regeneración dinámica.
+- [ ] **F3-D — Intercambio de herramientas:** **NO operativo.** No hay que contar con él como hecho. La estación principal no contiene cambios de D; la copia `_D_en_curso` solo alcanza la infraestructura parcial descrita en 0.4.
+- [ ] **F3-F — E/S virtual del controlador:** pendiente.
+- [ ] **F3-G — Pruebas de aceptación globales:** pendientes. Las pruebas A/B/C/E anteriores son validaciones parciales, no la aceptación final de F3.
+- [ ] **Generación dinámica / reposición automática de piezas:** pendiente; las copias E son estáticas.
+
+### 0.3 Detalle de las herramientas A/B/C
+
+| CI | Robot / herramienta | Bloqueo de pieza | Prueba que lo respalda |
+|---|---|---|---|
+| `SmartComponent_3` ID 7828 | Robot de tubos; `garra` | `AND(diAttach, LineSensor_6.SensorOut) -> Set`; `NOT(diAttach) -> Reset`; latch -> Attacher y `doAttached` | Varilla y tubo siguen al robot con `diAttach=1`; al pasar a 0 quedan liberados y fijos. |
+| `SmartComponent_4` ID 7847 | Robot de montaje; `ventosa_4brazos` | Sensor 7858 -> Attacher 7851/Detacher 7852; latch SR 7853 con AND 7854 y NOT 7855 | Caja detectada; `doAttached` responde a `diAttach`; el usuario confirmó funcionamiento de la ventosa. |
+| `SmartComponent_5` ID 7864 | Robot de montaje; `garra_2` | Sensor 7865 -> Attacher 7867/Detacher 7868; latch 7869 con AND 7870 y NOT 7871 | `reposabrazos_1` agarrado y liberado; el usuario confirmó que funciona correctamente. |
+
+> En los Attacher/Detacher, `Execute` y `Executed` son pulsos AutoReset: ver `(0)` después de ordenar es normal. La prueba válida es que la geometría siga físicamente al robot o quede fija al liberarla.
+
+### 0.4 Qué hay realmente en la copia D_en_curso
+
+- [x] `F_Apoyo_Garra`, ID 7883, creado con Modelado → Base de coordenadas. Pose original de `garra_2`: `RowT=[3.293,-3.662,0.946] m`.
+- [x] `F_Apoyo_Ventosa`, ID 7885, creado con la misma herramienta nativa. Postura vertical centrada en el extremo derecho: `RowT=[3.328741,-3.1087,0.9950002] m`. Su encaje se comprobó geométricamente contra los STL; no se llegó a probar dinámicamente.
+- [x] `CI_CambioHerramienta`, ID 7890, creado como CI nuevo con un Detacher (7891) y un Attacher (7892) añadidos desde la galería nativa.
+- [ ] Attacher/Detacher configurados y conectados: **no**. El CI no tiene señales ni lógica.
+- [ ] SetParent funcional: **no**. El CI de ensayo abandonado `CI_SetParent_EnsayoSinHijos` (ID 7887) y su hijo `SoltarVentosa` no deben usarse.
+- [ ] Intercambio ventosa → garra, garra → ventosa, programa RAPID o ciclos de aceptación: **ninguno ejecutado**.
+
+**Motivo del bloqueo:** las listas nativas de `SetParent.Child` y de Attacher/Detacher solo ofrecen objetos raíz; no permiten seleccionar las geometrías anidadas `ventosa_4brazos` (2526) ni `garra_2` (7829). Para D se propone el plan D2 de módulos raíz intercambiables, aún pendiente de autorización e inicio.
+
+### 0.5 Registro rápido de decisiones
+
+| Fecha | Hecho | Resultado |
+|---|---|---|
+| 27/12/2026 | Fase 1 y variables F2 | Controladores y variables persistentes creados. |
+| 27/12/2026 | F2 sensores | `SmartComponent_2` verificado. |
+| 27/12/2026 | F3-A | Garra de tubos validada dinámicamente. |
+| 27/12/2026 | F3-B | Ventosa validada con caja; confirmación del usuario. |
+| 27/12/2026 | F3-C | `garra_2` validada con reposabrazos; confirmación del usuario. |
+| 27/12/2026 | F3-E | Cinco planchas guardadas en el proyecto principal. |
+| 27/12/2026 | F3-D | Bloqueo por anidamiento; infraestructura parcial solo en copia. Plan D2 pendiente de autorización. |
 
 ---
 
