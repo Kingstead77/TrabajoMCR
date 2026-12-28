@@ -33,7 +33,7 @@
 - [x] **F3-C — Garra del robot de montaje:** `SmartComponent_5` (ID 7864) con `garra_2`, LineSensor y lógica SR. Se normalizó la transform local de `garra_2` a identidad y el usuario validó el agarre/liberación con `reposabrazos_1`. En la estación principal figura en el flange mediante el Attachment 7873, en disposición de ensayo.
 - [x] **F3-E — Cinco planchas de madera reales:** `planchaMadera_2` … `planchaMadera_6` (ID 5243, 7875, 7877, 7879, 7881), creadas con Duplicar → Lineal → Mundo. Misma orientación y separación de 22 mm a lo largo de la normal local RowZ. Guardadas y verificadas en el PIM. No incluye todavía regeneración dinámica.
 - [ ] **F3-D — Intercambio de herramientas:** **NO operativo.** No hay que contar con él como hecho. La estación principal no contiene cambios de D; la copia `_D_en_curso` solo alcanza la infraestructura parcial descrita en 0.4.
-- [ ] **F3-F — E/S virtual del controlador:** pendiente.
+- [x] **F3-F — E/S virtual del controlador:** implementada y probada en la copia `proyectoAbastecimiento_F_en_curso.rsstn` / `docs/F3F/`: 14 conexiones de estación, EIO virtuales en ambos controladores y programas RAPID de prueba ejecutados. Retornos `doAttached→di…Acoplada` cableados; falta llevar una pieza real al haz para comprobarlos en alto dentro de F3-G. El proyecto principal no se modificó.
 - [ ] **F3-G — Pruebas de aceptación globales:** pendientes. Las pruebas A/B/C/E anteriores son validaciones parciales, no la aceptación final de F3.
 - [ ] **Generación dinámica / reposición automática de piezas:** pendiente; las copias E son estáticas.
 
@@ -771,3 +771,32 @@ Estado: solo planificacion. No ejecutar ningun paso de esta seccion hasta que el
 - Matriz minima: estado inicial correcto; ventosa->garra->ventosa en ambos sentidos; herramienta activa sigue al robot; aparcada fija; sensor/agarre de ambas operativo tras intercambio; tres ciclos completos sin deriva; solo una montada; RAPID termina sin errores.
 - Repetir con al menos tres ciclos manuales y luego tres con RAPID; comparar posiciones finales de ambos modulos con las iniciales en capturas/PIM. No guardar como final un estado de simulacion alterado: la estacion debe quedar guardada en estado inicial limpio.
 - Solo entonces sustituir el proyecto principal por la version validada, guardar backup funcional y actualizar WORKFLOW con IDs definitivos, senales, resultados y limitaciones. Hasta ese cierre, D sigue pendiente.
+
+
+### 28/12/2026 - F3-F implementada: E/S virtual de controladores y Station Logic
+
+**Alcance y archivos**
+- Se trabajo sobre la copia nueva `proyectoAbastecimiento_F_en_curso.rsstn`, tambien archivada como `docs/F3F/proyectoAbastecimiento_F3F.rsstn` (420720 bytes, SHA-256 `C6F2D73B45B56F786D7C2FD5C0A2CC1A58F5B684CEFB07284A3EBE7052119874`). El proyecto principal `proyectoAbastecimiento.rsstn` sigue intacto (SHA-256 sin cambios respecto al tablero inicial).
+- Se guardaron copias de seguridad de los directorios completos de `VC_Tubos` y `VC_Montaje` en `rs_work\VC_backup_20261228` antes de tocar sus configuraciones.
+- Se preparo `docs/F3F/EIO_VC_Tubos.cfg` y `EIO_VC_Montaje.cfg` con formato RobotWare 8 (`EIO:CFG_1.0:8:0::`) y se cargaron mediante Controlador -> Cargar parametros, seguido de reinicio en caliente. La primera version con formato v5 genero avisos y no expuso los canales como simbrados; se sustituyo por v8 y ambos controladores arrancaron correctamente con las senales nuevas.
+- Se creo `docs/F3F/conexiones_estacion_F3F.xlsx`, se importo mediante Station Logic -> Senales y conexiones -> Importar. RobotStudio informo `Importadas 13 conexiones` mas la existente de prueba, total 14 guardadas en PIM.
+
+**Canales VC_Tubos**
+- `doGarraTubos` DO -> `SmartComponent_3.diAttach`; `doSensorTubos` DO -> `SmartComponent_3.activo`; `SmartComponent_3.doAttached` -> `diGarraAcoplada` DI.
+- `SmartComponent_2.sensorBandejaTubos`, `.sensorBandejaTubosFin`, `.sensorAGVTubos` -> entradas DI homonimas de VC_Tubos.
+
+**Canales VC_Montaje**
+- `doVentosaMontaje` DO -> `SmartComponent_4.diAttach`; `doSensorVentosa` DO -> `SmartComponent_4.activo`; `SmartComponent_4.doAttached` -> `diVentosaAcoplada` DI.
+- `doGarraMontaje` DO -> `SmartComponent_5.diAttach`; `doSensorGarra` DO -> `SmartComponent_5.activo`; `SmartComponent_5.doAttached` -> `diGarraAcoplada` DI.
+- `SmartComponent_2.sensorBandejaPiezas`, `.sensorCajaCarton` -> entradas DI homonimas de VC_Montaje.
+
+**RAPID y verificacion**
+- Se editaron los `Module1` de ambos controladores desde RAPID nativo y se pulsó Aplicar. RobotStudio mostro `Comprobado: VC_Tubos/RAPID/T_ROB1 Sin errores` y `Comprobado: VC_Montaje/RAPID/T_ROB1 Sin errores`. Los codigos fuente quedan en `docs/F3F/VC_*_Module1_F3F.mod`. Sustituyen al Module1 inicial que solo contenia variables persistentes F2 y `MoveAbsj` a Home.
+- VC_Tubos ejecuto su `main`: `SetDO doSensorTubos,1`, `SetDO doGarraTubos,0`, espera, comprobacion de retorno, `SetDO doGarraTubos,1` durante 4 s, vuelta a 0, apagado/encendido de alimentacion de sensor y fin. Registro de estacion: `Programa iniciado`; tiempo de simulacion1.2 s con `SmartComponent_3.diAttach(1)` y `activo(1)`. Captura `docs/F3F/evidencias/01_VC_Tubos_RAPID_SC3_diAttach_1.png`.
+- VC_Montaje ejecuto su `main`: encendio alimentacion de ambos sensores, mantuvo mandos a0, activo solo `doVentosaMontaje` durante4 s, lo volvio a0 y activo solo `doGarraMontaje` durante4 s, despues apago ambos y restauro alimentacion. A tiempo2.6 s se observaron SC4.diAttach=1, SC4.activo=1, SC5.diAttach=0, SC5.activo=1. A tiempo8.1 s se observaron SC4.diAttach=0, SC4.activo=1, SC5.diAttach=1, SC5.activo=1. Capturas `02_...ventosa_on.png` y `03_...garra_on.png`.
+- Los retornos reales `doAttached` de SC3/4/5 permanecieron a0 porque en la prueba RAPID no habia pieza en el haz. Las tres conexiones de retorno estan guardadas en PIM y los programas RAPID leen las entradas; no se declara probado el nivel alto de retorno hasta repetir con varilla/reposabrazos/caja sometidos al sensor. La logica de agarre A/B/C ya fue validada por separado.
+- Resto de prueba: la senal de estacion `pruebaEstacion` sigue en la copia F; no tiene conexiones y debe eliminarse antes de cerrar la version definitiva. Es el unico resto de laboratorio.
+- Durante la sesion RobotStudio sufrio varios cierres inesperados, se recuperaron los cambios con autoguardado y se reaplicaron los modulos. La copia F final se recupero, guardo y se versiona en la raiz del repositorio. El proyecto principal no se toca.
+
+**F4 - estado**
+- No iniciado. No existe aun ningun Source, Queue, LinearMover ni Sink de prueba en la estacion. La idea del spike debe hacerse en una copia aparte para no mezclar residuos con la copia F ya saneada. Lo unico realizado relacionado con F4 es la documentacion del plan y la generacion estatica de las cinco planchas de E.
