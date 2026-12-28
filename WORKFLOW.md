@@ -1,11 +1,212 @@
 # WORKFLOW.md — Plan de implementación de la célula automatizada de abastecimiento
 
+> **Revisión 4 — 28/12/2026.** Corte de estado vigente: F3-F cerrada en copia F limpia; F4 solo laboratorio parcial con cinta nativa anclada y velocidad de superficie configurada, spike aún no operativo. Consultar también `handoff.md`. **No se han publicado cambios en Git desde `7589a78`; la actualización de esta revisión y `handoff.md` son locales y no deben commitearse hasta autorización del usuario.**
 > **Revisión 3 — 27/12/2026.** Se añade al principio el tablero de estado real de la estación. El resto del documento conserva el plan inicial y el registro histórico de avances; para saber qué existe y qué está verificado, rigen el tablero y el Registro de ejecución.
 > **Revisión 2 — 27/12/2026.** Actualizada tras la nueva versión del Word (27/12 10:05) y las decisiones del usuario (un controlador por robot, herramientas propias de cada robot como Smart Components, secuencia y agarre de tubos/varillas, generación de bandejas/cajas y temporización de 2 s).
 > **Fuentes:** `CÉLULA AUTOMATIZADA DE ABASTECIMIENTO.docx` (versión actual; sustituye a la anterior de 5 tipos de tubo y 11 piezas), `proyectoAbastecimiento.rsstn` + autosave/sesión abierta de RobotStudio 2026 (26.3.11844.1) y `Tema 7 MOD_CTRL_modelado_celulas_roboticas.pdf` (guía de configuración de RobotStudio; las diapositivas se rotulan internamente como TEMA 6).
 > **Propósito:** pasar del **layout actual** (geometría y elementos colocados, sin lógica) a una **célula simulada y verificable** que cumpla el funcionamiento del Word actualizado.
 > **Uso:** plan vivo. Las casillas se marcan a medida que se completan.
 
+
+
+
+## CORTE VIGENTE — 28/12/2026 20:00 (manda sobre todo lo demás)
+
+> **Fases 1 a 8 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (439928 bytes, SHA-256 `4842DE6B1BD94B71F28D3BC4844634A8AB551BC9271913ABE2BBDC6624F094E4`), copia en `backups/20261228_fase8_montaje/`; controlador en `backups/VC_Montaje_BACKUP_2026-12-28_F8_piezas/`. Detalle en `docs/Fase8_robotMontaje/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
+
+- **Montaje completo con piezas reales:** plancha, cojín y dos reposabrazos por bandeja, unidos a ella, con cambio de herramienta. Seis bandejas y seis cajas seguidas sin errores, tras reabrir, con reposición de la pila de cojines y dos salidas del AGV.
+- **Cojines:** la pila baja 50 mm por extracción y se repone con `doReponerCojines` al dejar el quinto.
+- Con la simulación parada no se ven los cojines: son plantillas ocultas.
+
+**Para la fase 9** (se suma a las tablas de los cortes anteriores)
+
+| Tema | Pendiente |
+|---|---|
+| Ciclo continuo | Los dos flujos a la vez: hoy el de tubos para en 2 bandejas (`nBandejasObjetivo` de cada controlador; 0 = sin fin) |
+| Afinado | Los reposabrazos rozan 1,8 mm el tope del soporte al salir |
+| Limpieza | `doBorrarCaja` y su `Sink_2`, el `Sink` sin uso de `CI_CintaTubos`, `bEnsayoSinPieza`, `bProbarCambio`, `bTraza`, nombres de componentes |
+
+**Siguiente: fase 9, integración (esfuerzo 5).**
+
+## CORTE DE LA FASE 7 — 28/12/2026 18:00 (sustituido por el anterior)
+
+> **Fases 1 a 7 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (435217 bytes, SHA-256 `28D89342A27AFBD3C19F9017870BCDD69F7A91EDB4280F2D1873524F2C7D829D`), copia en `backups/20261228_fase7_cambio/`; controlador en `backups/VC_Montaje_BACKUP_2026-12-28_F7_cambio/`. Detalle en `docs/Fase7_cambioHerramienta/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
+
+- **Cambio real de herramienta:** el robot deja la ventosa en su horquilla, coge la garra y al revés, con confirmación en cada paso. Tres ciclos sin deriva y ciclo completo correcto.
+- **Arranque:** siempre con la ventosa puesta y la garra en el soporte, aunque se haya parado con la garra puesta.
+- **Ventosa:** 27,5 mm más larga (plato). `tVentosa` a z=148; los puntos de trabajo no cambian.
+- El programa de `VC_Montaje` ya necesita `CI_CambioHerramienta`: en las estaciones antiguas se para al arrancar. Para usarlas, restaurar `backups/VC_Montaje_BACKUP_2026-12-28_F6_AGV/`.
+
+**Para las fases siguientes** (se suma a las tablas de los cortes anteriores)
+
+| Fase | Tener en cuenta |
+|---|---|
+| 8 | Las dos herramientas cogen piezas reales después de montarse (`bProbarAgarre`). Falta unirlas a la bandeja con `SensedPart`; `SmartComponent_5` aún no expone esa propiedad. |
+| 9 | Decidir si se conserva `bProbarCambio`. |
+
+**Siguiente: fase 8, robot de montaje (esfuerzo 5).**
+
+## CORTE DE LA FASE 6 — 28/12/2026 17:00 (sustituido por el anterior)
+
+> **Fases 1 a 6 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (418053 bytes, SHA-256 `C1A5D29219ABC18C31C35A46DCDCAF388B6D5028B07D3610872112D733CAE678`), copia en `backups/20261228_fase6_AGV/`; controladores en `backups/VC_*_BACKUP_2026-12-28_F6_AGV/`. Detalle en `docs/Fase6_AGV/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
+
+- **AGV de tubos:** recibe la bandeja con sus 8 piezas, sale girando a la izquierda, se descarga y vuelve. La bandeja nueva aparece cuando la anterior está sobre el AGV.
+- **AGV de montaje:** el robot apila cajas reales; con 3 sale, se vacía y vuelve.
+- **Reglas aprendidas:** las conexiones solo transmiten cambios, así que todo estado inicial debe generar un flanco al arrancar; "Parar" no devuelve los objetos movidos a su sitio; los sensores de línea deben llevar etiqueta.
+- `VC_Montaje`: cajas reales, piezas de la bandeja todavía en vacío.
+
+**Para las fases siguientes** (se suma a las tablas de los cortes anteriores)
+
+| Fase | Tener en cuenta |
+|---|---|
+| 7 | Ensayo de D2 autorizado, en una copia. Contar con el adaptador de 40 mm. |
+| 8 | Unir plancha, cojín y reposabrazos a la bandeja con `SensedPart` de cada herramienta y borrarlos con ella. |
+| 9 | Probar varias salidas de cada AGV en la misma ejecución. Quitar `doBorrarCaja` y el `Sink` sin uso de `CI_CintaTubos`. |
+
+**Siguiente: fase 7, cambio de herramienta (esfuerzo 4).**
+
+## CORTE DE LA FASE 5 — 28/12/2026 15:35 (sustituido por el anterior)
+
+> **Fases 1 a 5 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (421307 bytes, SHA-256 `22B05E151B6BBE49D5C7959DC09A16A8C8BAFBE5A9B9CF977B080C8450DD67FE`), copia en `backups/20261228_fase5_robotTubos/`; controlador en `backups/VC_Tubos_BACKUP_2026-12-28_F5_piezas/`. Detalle en `docs/Fase5_robotTubos/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
+
+- **Robot de tubos con piezas reales:** 5 tubos y 3 varillas por bandeja, unidos a ella, con reposición en la estantería. Dos bandejas seguidas sin errores, también tras reabrir.
+- **Patrón para unir piezas a una bandeja:** la pieza la da el sensor de la herramienta (`SensedPart`), no `Source.Copy`, que se vacía al borrar copias anteriores. En RAPID: soltar, pulso de "colocada" y solo después apagar el sensor.
+- `VC_Montaje` sigue en ensayo en vacío.
+
+**Para las fases siguientes** (se suma a la tabla del corte de la fase 4)
+
+| Fase | Tener en cuenta |
+|---|---|
+| 6 | Hoy la bandeja y sus piezas se borran al autorizar la carga. Para verlas sobre el AGV hay que pasarlas al AGV y borrarlas a su salida. La cinta usa `Source.Copy` de la bandeja: comprobar que no se vacía al borrar una bandeja con otra ya en la cinta. |
+| 8 | Repetir en montaje el patrón de unión de piezas. |
+
+**Siguiente: fase 6, AGV (esfuerzo 3).**
+
+## CORTE DE LA FASE 4 — 28/12/2026 14:40 (sustituido por el anterior)
+
+> **Fases 1 a 4 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (415024 bytes, SHA-256 `EF9DC8F03469E97FBDB1BE882928CF5F81E9546B363A1231974DB74C4B43105E`), copia en `backups/20261228_fase4_rapid/`. Detalle en `docs/Fase4_RAPID/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
+
+- **Cintas mandadas por RAPID:** cada robot arranca y para la suya. Señales nuevas: `doCintaTubosMarcha`, `doAutorizarCargaAGVTubos` (VC_Tubos); `doCintaMontajeMarcha`, `doCajaEnAGV`, `doBorrarCaja` (VC_Montaje, la última solo para ensayos).
+- **Programas:** ciclo completo de ambos robots en vacío (`bEnsayoSinPieza:=TRUE`).
+- **Movimientos (requisito del usuario):** solo posturas de frente, con el codo arriba; nada de volcar el brazo. Los reposabrazos y el cambiador, que en la fase 2 usaban postura hacia atrás, se han rehecho. Puntos de paso calculados para librar obstáculos con la pieza puesta. Cualquier punto nuevo debe cumplirlo.
+- **F3-G cerrada:** las tres herramientas cogen, levantan y sueltan una pieza real, con su retorno a 1 y a 0.
+- **Sensores de herramienta:** garras a z=128 mm; ventosa con haz vertical (z=100 a 125), porque un haz que queda entero dentro de la pieza no la detecta.
+
+**Para las fases siguientes**
+
+| Fase | Tener en cuenta |
+|---|---|
+| 5 | `CogerBarra` y `DejarBarra` ya hacen el agarre real con `bEnsayoSinPieza:=FALSE`. Falta que haya un tubo nuevo en cada recogida (hoy va siempre al primero) y unir las piezas a la bandeja para que viajen con ella. |
+| 5, 8 | El sensor de la herramienta debe seguir activo mientras lleva la pieza: el Detacher suelta lo que ve el sensor. |
+| 6 | Añadir las salidas de los AGV; hoy `nCajasAGV` vuelve a 0 al llegar a 3 sin que el AGV salga. |
+| 7 | `CambiarAGarra` y `CambiarAVentosa` solo se acercan al soporte; `bCambioReal:=TRUE` añade la bajada. Con las dos herramientas superpuestas, la garra roza el soporte al pasar de un apoyo al otro. |
+| 8 | Cojines: `nCojines` baja 50 mm por extracción. Quitar `doBorrarCaja`. |
+
+**Siguiente: fase 5, robot de tubos (esfuerzo 4).**
+
+## CORTE DE LA FASE 3 — 28/12/2026 13:40 (sustituido por el anterior)
+
+> **Fases 1, 2 y 3 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (421475 bytes, SHA-256 `B6A6812F12FD7886BE832C421F112E4ED4920466D227F843C17438CFB7DA0C8C`), copia en `backups/20261228_fase3_cinta_montaje/`. Detalle en `docs/Fase3_cintaMontaje/README.md`. Las demás estaciones no se han modificado. Sin stage, commit ni push.
+
+- **`CI_CintaMontaje`** alterna bandeja -> 2,0 s -> caja -> 2,0 s -> bandeja. La cinta arranca con el flanco de `diMarcha` y se para sola en `sensorBandejaPiezas` o `sensorCajaCarton`.
+- **Paradas medidas:** bandeja con origen en x=2150,0 mm (el valor de la fase 2); caja con centro en x=2176,0 mm (1 mm respecto a `pCaja`).
+- **`cajaMontaje`:** plantilla nueva de 650x650x250 mm, oculta y con `Etiqueta_3`. `cajaCarton` se conserva sobre el AGV.
+- **`bandejaMotaje`** queda oculta: es la plantilla de las copias.
+- **D2:** el usuario ha autorizado para la fase 7 el ensayo con un componente desechable en una copia de la estación. Si falla, parar e informar antes de tocar las herramientas.
+
+**Para la fase 4:** `doCintaMontajeMarcha` debe bajar a 0 y volver a 1 para cada arranque, porque la cinta responde al flanco. Faltan una salida para `diCajaRetirada` y poner `bValidarAlcance` a FALSE.
+
+**Para las fases 6 y 8:** `diBorrarCaja` solo sirve para probar sin robot. En producción el robot se lleva la caja y da el pulso `diCajaRetirada` al dejarla en el AGV. Las piezas depositadas deben unirse a la bandeja y desaparecer con ella: el Sink actual solo borra la bandeja.
+
+**Siguiente: fase 4, E/S y RAPID base (esfuerzo 3).**
+
+## CORTE DE LA FASE 2 — 28/12/2026 13:10 (sus consecuencias por fase siguen vigentes)
+
+> **Fases 1 y 2 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (422050 bytes, SHA-256 `544BFAB94E1405E2C2F94B26BDF604FA7AFC2C9C4CAB279F0D0ED7EE54BF9C21`), copia en `backups/20261228_fase2_alcance/`. Detalle de la fase 2 en `docs/Fase2_alcance/README.md`. La estación principal, `_F`, `_F4_lab` y `_D` no se han modificado. Sin stage, commit ni push.
+
+- **Alcance:** los 50 puntos (22 de tubos, 28 de montaje) se alcanzan en los controladores virtuales con error máximo de 0,004 mm. Resultado idéntico tras cerrar y reabrir.
+- **`VC_Tubos` corregido:** se había creado con la variante normal y el robot de la estación es Type A; la brida quedaba 8,5 mm desplazada. Cambiado a `IRB 1300-7/1.4 Type A`, con E/S y RAPID restaurados. Copia previa en `backups/VC_Tubos_BACKUP_2026-12-28/`. Como el controlador se comparte, el cambio afecta también a las demás copias de la estación.
+- **Parada de la bandeja de montaje:** centro en x=2,05 (origen de `bandejaMotaje` en x=2,150; antes 2,509) y `sensorBandejaPiezas` en x=2,598 (antes 2,500). Con la posición antigua, plancha y cojín quedaban a ambos lados del límite de +-180 grados del eje 1.
+- **Variables PERS de F2:** reintegradas en el `Module1` de ambos controladores.
+- **D3b cerrada:** reparto de los 8 slots definido.
+
+**Lo que cambia en las fases siguientes**
+
+| Fase | Añadir |
+|---|---|
+| 3 | La caja debe medir 650x650x250 mm y parar con el centro en x=2,175: `sensorCajaCarton` se queda en x=2,500. La bandeja se genera aguas arriba y para en x=2,598. |
+| 4 | Las variables de F2 ya están. Queda E/S de cintas, retornos `doAttached` y quitar la validación de `main`. |
+| 5 | Subir el sensor de la garra (`LineSensor_6`) de z=110 a z=128 mm: a la profundidad que exige el suelo de la bandeja, el haz actual no corta la barra. Apoyar cada barra en el dedo del lado ya ocupado. |
+| 7 | Las dos herramientas cuelgan horizontales. La pose vertical de `F_Apoyo_Ventosa` del laboratorio D obligaría a entrar por debajo, donde está el poste. El cuello de la ventosa mide 25 mm y la horquilla 35: `PB_Portabridas` necesita un cuello de 40 mm. |
+| 8 | Mismo cambio de sensor en la garra de montaje (`SmartComponent_5`). Los reposabrazos se cogen descentrados 20 mm para no tocar el siguiente (queda 1 mm). La plancha deja solo 4,9 grados de margen en el eje 1. |
+
+**Siguiente: fase 3, cinta de montaje (esfuerzo 3).**
+
+## CORTE DE LA FASE 1 — 28/12/2026 11:55 (hoja de ruta de 9 fases, sigue vigente)
+
+> **Fase 1 (cinta de tubos) terminada y validada con señales manuales** en `proyectoAbastecimiento_F4_cintas.rsstn` (427095 bytes, SHA-256 `F078399A520CB11CA746166C45A0C005355E89F6C4F70ADC7254BF93B3665EDB`), copia en `backups/20261228_fase1_cinta_tubos/`. Detalle, señales y pruebas: `docs/F4_cintas/README.md`. La estación principal, `_F_en_curso`, `_F4_lab` y `_D_en_curso` no se han modificado. Sin stage, commit ni push.
+
+**Estación de trabajo a partir de ahora:** `proyectoAbastecimiento_F4_cintas.rsstn` (deriva de `_F_en_curso`, así que contiene F1, F2, F3-A/B/C/E/F y la cinta de tubos). `_F4_lab` queda como histórico.
+
+### Hallazgos de la auditoría
+
+1. Los hashes de las cuatro estaciones coincidían con `handoff.md`; las 14 conexiones F3-F y los cinco sensores se comprobaron en RobotStudio.
+2. **Discrepancia RAPID:** la documentación daba por aplicados los módulos de prueba F3-F, pero los controladores tenían el `Module1` de F2 (Home + variables PERS) y F3-F solo existía como autoguardado. Al pulsar Reproducir, RobotStudio aplicó el autoguardado: **ahora los controladores tienen los módulos F3-F y ya no contienen las variables PERS de F2**. El código F2 se rescató en `docs/F4_cintas/VC_*_Module1_F2.mod`; se reintegra en la fase 4.
+3. **Decisión F4:** se adopta la vía cinemática (Source + LinearMover + Sink), la de la guía de clase y la decisión D9. La cinta física de `_F4_lab` queda descartada: exigiría física en bandejas y piezas y no aporta nada al ciclo.
+4. **Dependencia que faltaba:** LinearMover solo mueve la bandeja. Las piezas depositadas deben acoplarse a ella (Attacher) o se quedarán atrás. Incluido en las fases 5 y 8.
+5. **Dependencia que faltaba:** las esquinas lejanas de la bandeja de montaje están a unos 1,71-1,77 m y el alcance nominal es 1,40 m. Condiciona dónde debe parar la bandeja, así que se comprueba antes de construir la cinta de montaje.
+6. `cajaCarton` es una lámina de 650x650x10 mm: hay que darle altura antes de usarla como plantilla.
+
+### Hoja de ruta revisada
+
+| Fase | Contenido | Depende de | Aceptación | Riesgo principal | Esfuerzo |
+|---|---|---|---|---|---|
+| **1. Cinta de tubos** | Generación, transporte, parada en fin, retirada con AGV, reposición | F2 | **Cumplida** 28/12 | - | 3 |
+| **2. Alcance y posiciones (HECHA 28/12)** | Probar pick/place extremos de ambos robots; fijar posición de parada de bandejas y slots D3b | - | Todos los puntos alcanzables con herramienta, sin límites de eje | Que obligue a mover bandeja o pilas | **2** |
+| **3. Cinta de montaje (HECHA 28/12)** | Caja con volumen; bandeja -> 2 s -> caja -> 2 s -> bandeja; Sink; parada por sensores | 2 | Dos ciclos con los 2,0 s medidos en tiempo de simulación | Temporización y alternancia por flancos | **3** |
+| **4. E/S y RAPID base (HECHA 28/12)** | `doCinta*Marcha` y retirada desde los VC; reintegrar PERS F2; retornos `doAttached` a 1 con pieza real (cierra F3-G) | 1, 3 | Cada RAPID arranca y para su cinta; tres retornos vistos a 1 | Reinicio y configuración de los VC | **3** |
+| **5. Robot de tubos (HECHA 28/12)** | Targets, TCP, 5 tubos + 3 varillas, piezas solidarias a la bandeja, reposición | 2, 4 | Dos bandejas seguidas sin errores | Agarre, singularidades, colisiones con el rack | **4** |
+| **6. AGVs (HECHA 28/12)** | Tubos: carga, giro a la izquierda, retorno. Montaje: salida con 3 cajas | 1, 4 | Ciclo completo sin que nada flote o caiga | Transferencia de bandeja con su carga | **3** |
+| **7. Cambio de herramienta (HECHA 28/12)** | Plan D2; empieza por una prueba con módulo desechable | Autorización del usuario | Tres ciclos ventosa-garra-ventosa sin deriva | Que Attacher no monte componentes raíz | **4** |
+| **8. Robot de montaje (HECHA 28/12)** | Ramas bandeja y caja, índice de cojines, conteo de cajas | 2, 3, 4, 6, 7 | Dos bandejas y tres cajas sin errores | Suma de cambiador, sensores y cinta | **5** |
+| **9. Integración** | Ciclo continuo, colisiones, reinicio, limpieza de nombres | todas | Tres ciclos de cada flujo | Dos VC simultáneos | **5** |
+
+La fase 7 es independiente de la 2 a la 6 y puede adelantarse. Subir un nivel si la fase 2 obliga a cambiar el layout, o si en la 3 los flancos dan carreras entre señales.
+
+## CORTE ANTERIOR — 28/12/2026 10:50 (histórico)
+
+> Este corte manda sobre cualquier frase antigua del tablero o de las fases. `handoff.md` amplía el contexto técnico para continuar. **Git: el usuario autorizó el 28/12/2026 a las 20:47 subir a `main` las fases 1 a 8; para cambios posteriores, volver a pedir autorización.**
+
+### Archivos y estado real
+
+| Archivo | Papel | Hash SHA-256 / estado |
+|---|---|---|
+| `proyectoAbastecimiento.rsstn` | Entrega válida principal | `D9FA1E570F205DC017ECD743645378AC5DB9F7C054DE54FF7C41DCCEFB1CA9E7`; intacto. F3-A/B/C/E. |
+| `proyectoAbastecimiento_F_en_curso.rsstn` | Copia F3-F limpia | `4A7EFBDD266508EEE65081C0342D8F38E02C38751C2D02D90041FF0BFAEE4124`; 14 conexiones, sin señal de prueba. |
+| `proyectoAbastecimiento_F4_lab.rsstn` | Laboratorio F4 | `73EE5164EA901046BF99D738339077A9771B26084B2F6D56DB4C0B89A5883044`; cinta 5198 anclada+300 mm/s; spike parcial. |
+| `proyectoAbastecimiento_D_en_curso.rsstn` | Laboratorio D no funcional | `59478BC0E8FFE315CE9132CA37BFE60E07C4DB1522445757680DE82CD8165E7B`. |
+
+### Terminado y verificado
+
+- [x] **F1/F2 base:** RobotWare OmniCore8.3.1, VC_Tubos y VC_Montaje, tareas T_ROB1, variables persistentes, Home histórico, SmartComponent_2 con cinco sensores.
+- [x] **F3-A:** SC3 ID7828, garra robot tubos, latch correcto, prueba dinámica con varilla y TuboMetal_9.
+- [x] **F3-B:** SC4 ID7847, ventosa, enlace sensor→attacher/detacher, caja detectada y sujeción confirmada por usuario.
+- [x] **F3-C:** SC5 ID7864, garra_2 normalizada local identidad, reposabrazos_1 validado por usuario. En principal ambas herramientas siguen superpuestas en flange como disposición de ensayo.
+- [x] **F3-E:** cinco planchas reales IDs5243/7875/7877/7879/7881, separación22 mm por normal local; estáticas, sin respawn.
+- [x] **F3-F:** en copia F: EIO v8 en ambos controladores, 14 conexiones Station Logic guardadas, módulos RAPID de prueba aplicados sin errores y ejecutados; SetDO observado en vivo sobre SC3 diAttach/activo y alternancia exclusiva SC4/SC5. Retornos doAttached cableados pero no ejercitados en alto con pieza real. Señal ficticia pruebaEstacion eliminada; PIM sin señales de estación. Detalle `docs/F3F/`.
+- [x] **F4 laboratorio, cinta nativa:** `950_4000_h2` ID5198 es nativa. Configurados y persistidos `PhysicsMotionControl=1` (Anclado) y `PhysicsSurfaceVelocity Enabled=true, Speed=0.3 m/s, Direction=[1,0,0]`. Evidencia `docs/F4_lab/`.
+
+### Pendiente / no terminado
+
+- [ ] **Spike F4:** falta crear plantilla física, configurar Source con referencia real, Timer/señal Execute, simular arrastre de copia visible a300 mm/s, segunda activación y Sink/retirada. `CI_CintaSpike` en F4 lab solo tiene Source parcial sin plantilla válida; no incluye Timer/LinearMover/Sink persistidos. **No se ha visto ninguna copia moverse.** Último intento de crear ortoedro terminó con cierre inesperado de RobotStudio sin cambio guardado.
+- [ ] **Cintas reales F4:** cintaMontaje con bandeja→2s→caja→2s→bandeja; cintaTubos con transferencia condicionada AGV; plantillas, sensores, Sink y signals. No iniciadas.
+- [ ] **F3-G:** aceptación global y prueba en alto de retornos doAttached con pieza real; opcional más piezas con ventosa.
+- [ ] **F3-D:** intercambio real no operativo. Plan D2 de módulos raíz propuesto, pendiente de autorización e inicio. No más intentos SetParent sobre anidados.
+- [ ] **F5 AGVs, F6 robot de tubos, F7 robot de montaje, F8 integración:** no iniciados. F7 completo depende de D.
+
+### Próximo hito recomendado
+
+Continuar el laboratorio F4 desde la copia guardada: crear la plantilla física, enlazarla al Source y dispararla para observar el arrastre real sobre la cinta nativa ya configurada. Guardar y verificar PIM tras cada paso. Después Sink y las cintas reales. **Mantener los cambios fuera de Git hasta autorización.**
 
 ## 0. TABLERO DE ESTADO ACTUAL — leer primero
 
@@ -374,7 +575,7 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Enfoque recomendado (guía 5.2, diapositivas 102–125):** cada cinta como **Componente Inteligente** con bloques `Source` (crea copias de una plantilla invisible), `Queue`, `LinearMover` (movimiento a velocidad/vacío constantes), `PlaneSensor`/`VolumeSensor` para detección, `Sink` para hacer desaparecer al final, `NOT` para alimentación continua y temporización con `Stopwatch`/`Comparer` o retardos del `Source`. Las entradas digitales disparan la marcha; las señales internas se activan por **flanco de subida**.
 
 **Tareas**
-- [ ] **Spike inicial:** montar una cinta mínima de prueba (plantilla → Source → Queue → LinearMover → Sink) y comprobar que se puede regular velocidad, arrancar/parar y desaparecer el objeto.
+- [x] **Spike inicial (28/12, vía cinemática sin Queue):** montar una cinta mínima de prueba (plantilla → Source → Queue → LinearMover → Sink) y comprobar que se puede regular velocidad, arrancar/parar y desaparecer el objeto.
 - [ ] **Cinta de montaje (`cintaMontaje`):**
   - [ ] Plantillas invisibles de bandeja de montaje y de caja de cartón; generar copias visibles con `Source`.
   - [ ] Recorrido desde la zona de generación hasta la zona de detección (sensores) y hasta el final de cinta.
@@ -383,10 +584,10 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
   - [ ] Cuando la caja queda colocada en el AGV, el robot **reactiva la cinta**; **2 s después** aparece una nueva bandeja; avanza hasta `sensorBandejaPiezas` y el robot la para. Repetir el ciclo.
   - [ ] Implementar los retardos de **2 s** en tiempo de simulación y verificarlos.
 - [ ] **Cinta de tubos (`cintaTubos`):**
-  - [ ] Plantilla invisible de `bandejaTubos`; zona de carga (posición inicial actual x≈2.1) y zona de fin (junto al AGV de tubos).
+  - [x] Plantilla invisible de `bandejaTubos`; zona de carga (posición inicial actual x≈2.1) y zona de fin (junto al AGV de tubos).
   - [ ] La bandeja está en carga hasta que el robot la llena; después el robot activa la cinta; la bandeja avanza y se detiene en `sensorBandejaTubosFin`.
-  - [ ] Con `sensorAGVTubos` activo se autoriza la transferencia de la bandeja al AGV; si el AGV no está, la bandeja espera y no se transfiere.
-  - [ ] **Nueva bandeja de tubos:** cuando la bandeja actual ya está en el AGV y la cinta queda libre, aparece una nueva bandeja vacía en la carga (con la cinta parada).
+  - [x] (lógica validada; el traspaso físico al AGV es de la fase 6) Con `sensorAGVTubos` activo se autoriza la transferencia de la bandeja al AGV; si el AGV no está, la bandeja espera y no se transfiere.
+  - [x] **Nueva bandeja de tubos:** cuando la bandeja actual ya está en el AGV y la cinta queda libre, aparece una nueva bandeja vacía en la carga (con la cinta parada).
 - [ ] Dejar cada CI con sus señales de entrada/salida claramente nombradas y documentadas.
 - [ ] Guardar `v0.3-cintas`.
 
@@ -819,3 +1020,50 @@ Estado: solo planificacion. No ejecutar ningun paso de esta seccion hasta que el
 - Archivo de laboratorio guardado: 430604 bytes, 28/12/2026 10:49:39, SHA-256 `73EE5164EA901046BF99D738339077A9771B26084B2F6D56DB4C0B89A5883044`; versionado como `proyectoAbastecimiento_F4_lab.rsstn`. Evidencias y detalle en `docs/F4_lab/README.md`.
 - **Pendiente para cerrar el spike:** la copia F4 sigue siendo laboratorio. `CI_CintaSpike` contiene un Source parcial sin plantilla valida enlazada; faltan plantilla fisica, Timer/disparo, copia visible arrastrada por la superficie a300 mm/s y Sink/retirada. No se ha observado ninguna copia moviendose; el spike NO esta terminado y no debe presentarse como tal.
 - F3-F limpio no se modifica. El proyecto principal permanece intacto.
+
+
+### 28/12/2026 — Actualización de documentación y handoff; último intento F4 sin avance persistido
+
+- Se actualiza el corte vigente del workflow y se crea `handoff.md` como traspaso técnico: archivos/hashes, trabajos A/B/C/E, bloqueo D, detalle F3-F, estado real F4, reglas de RobotStudio y continuación.
+- **F4:** tras configurar la cinta nativa se intentó crear la plantilla física mediante Modelado → Sólido → Ortoedro. RobotStudio se cerró inesperadamente antes de crearla; no se añadió ningún sólido ni cambio nuevo al `.rsstn`. El archivo F4 lab conserva el hash `73EE5164...83044` y sigue siendo laboratorio parcial.
+- No se ha observado movimiento de copias. Faltan plantilla, enlace válido Source.Source, Timer/disparo, prueba de arrastre, segunda copia y Sink/retirada.
+- **Git:** por instrucción expresa del usuario no se ha hecho stage, commit ni push de esta actualización. Último commit remoto conocido: `7589a78`. Los cambios de documentación quedan solo en el árbol de trabajo local.
+
+### 28/12/2026 11:34-11:55 — Fase 1: cinta de tubos (COMPLETADA con señales manuales)
+
+- **Objetivo:** bandeja que aparece, avanza, para en el sensor final, se retira solo con AGV y se repone.
+- **Cambios:** nuevo `CI_CintaTubos` (ID 7883) con Source 7884, LinearMover 7886, Sink 7887, SimulationEvents 7890 y cuatro LogicGate (7888, 7889, 7897, 7898); dos conexiones de estación nuevas (16 en total); `bandejaTubos` oculta como plantilla; escenario de simulación `Prueba_Cintas` sin controladores (el original se conserva).
+- **Pruebas:** seis recorridos completos hasta el sensor, dos de ellos tras cerrar y reabrir la estación; parada y reanudación a mitad; retirada ignorada con `diAGVPresente=0` y ejecutada con 1; plantilla oculta no detectada por el sensor de carga.
+- **Problemas resueltos:** `Source.Source` no persistía al escribir el nombre, se elige en el desplegable. Las conexiones importadas no propagan valores que ya estaban a 1: se fuerza un cambio 0-1-0 una vez y se guarda.
+- **Pendiente de validar:** mando desde RAPID (fase 4), ausencia real del AGV moviéndolo (fase 6; aquí la señal a 0 era un valor sin propagar), y medida cronometrada de los 300 mm/s.
+- **Archivo:** `proyectoAbastecimiento_F4_cintas.rsstn`, 427095 bytes, SHA-256 `F078399A520CB11CA746166C45A0C005355E89F6C4F70ADC7254BF93B3665EDB`.
+
+### 28/12/2026 12:02-13:10 — Fase 2: alcance y posiciones (COMPLETADA)
+
+- **Objetivo:** comprobar que ambos robots llegan a todos los puntos con herramienta y fijar slots y parada de bandejas.
+- **Método:** cinemática y choques calculados con los STL y las poses de la estación; después, rutina RAPID que recorre los puntos en los controladores virtuales (`MoveJ` a la aproximación, `MoveL` al punto) y mide error y margen de ejes.
+- **Cambios:** módulos `MPosTubos`, `MPosMontaje`, `MValTubos`, `MValMontaje` y `Module1` en los controladores; `VC_Tubos` pasa a Type A; `bandejaMotaje` a x=2150 mm; `LineSensor_3` a x=2598 mm.
+- **Resultado:** 50 de 50 puntos, error máximo 0,004 mm, margen mínimo 4,9 grados (`pDepPlancha`, eje 1). `VC_Tubos` en Home pasa de 915,0 a 923,5 mm, igual que el modelo 3D.
+- **Pendiente de validar:** recorridos entre puntos con pieza cogida (fases 5 y 8). Los choques se han calculado fuera de RobotStudio con brazo y muñeca simplificados; no se ha usado un conjunto de colisión nativo.
+- **Archivo:** `proyectoAbastecimiento_F4_cintas.rsstn`, 422050 bytes, SHA-256 `544BFAB94E1405E2C2F94B26BDF604FA7AFC2C9C4CAB279F0D0ED7EE54BF9C21`.
+
+### 28/12/2026 13:12-13:40 — Fase 3: cinta de montaje (COMPLETADA)
+
+- **Objetivo:** generar y transportar bandejas y cajas alternas, con 2 s de espera y parada por sensores.
+- **Cambios:** `CI_CintaMontaje` (nuevo), `cajaMontaje` (nueva), `bandejaMotaje` oculta, dos conexiones en la lógica de estación. Escenario activo: `Prueba_Cintas`.
+- **Pruebas:** dos ciclos completos, parada y reanudación, pulso a destiempo, medida de posiciones, un ciclo tras cerrar y reabrir y repaso de la cinta de tubos. Todas correctas.
+- **Problema corregido:** `diCajaRetirada` sin caja en la cinta generaba una segunda bandeja. Ahora se ignora (`LogicGate_5`).
+- **Ajuste:** el paso de simulación (24 ms, 7,2 mm) hacía parar 2 mm tarde. Compensado con el punto de salida (bandeja x=998, caja x=664).
+- **Pendiente de validar:** mando desde RAPID (fase 4), retirada de la caja con el robot (fase 8) y bandeja con piezas encima (fase 8).
+- **Archivo:** `proyectoAbastecimiento_F4_cintas.rsstn`, 421475 bytes, SHA-256 `B6A6812F12FD7886BE832C421F112E4ED4920466D227F843C17438CFB7DA0C8C`.
+
+### 28/12/2026 13:52-14:40 — Fase 4: E/S y RAPID base (COMPLETADA)
+
+- **Objetivo:** que cada robot mande su cinta y dejar escrita la estructura de los ciclos, con movimientos naturales.
+- **Cambios:** cinco señales, cinco conexiones de estación, `Module1` y `MPos*` nuevos en ambos controladores, sensores de las tres herramientas. Los módulos de validación de la fase 2 ya no están cargados (siguen en `docs/Fase2_alcance`).
+- **Pruebas:** dos bandejas de tubos y tres de montaje con tres cajas, sin avisos; agarre real de tubo, varilla, plancha, cojín y reposabrazos; ciclo completo tras cerrar y reabrir.
+- **Movimiento real:** registrado cada 0,1 s y comparado con la geometría. La muñeca nunca pasa por detrás del eje 1. Sin choques salvo el roce de la garra superpuesta con el soporte (fase 7).
+- **Problemas corregidos:** la orden de cinta se adelantaba a la salida del brazo (ahora `MoveLDO`); el sensor se apagaba antes de soltar; la ventosa no detectaba la plancha.
+- **Pendiente de validar:** ciclo con piezas (fases 5 y 8), salida de AGV (6), cambio de herramienta (7).
+- **Copias de controladores:** `VC_*_BACKUP_2026-12-28*` (antes de la fase) y `*_F4_ensayo` (señales y ciclo en vacío; los programas finales están en `docs/Fase4_RAPID`).
+- **Archivo:** `proyectoAbastecimiento_F4_cintas.rsstn`, 415024 bytes, SHA-256 `EF9DC8F03469E97FBDB1BE882928CF5F81E9546B363A1231974DB74C4B43105E`.
