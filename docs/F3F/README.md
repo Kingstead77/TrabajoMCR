@@ -55,4 +55,4 @@ Fecha: 28/12/2026. Estado: **implementado y probado en la copia de trabajo**. El
 
 ## F4
 
-Intentado en `proyectoAbastecimiento_F4_lab.rsstn`; no operativo. Solo sobrevive un `CI_CintaSpike` parcial con Source sin referencia válida. El intento y su punto de continuación están en WORKFLOW. La ruta física del compañero no pudo configurarse sobre las cintas existentes porque su menú Física no ofreció Comportamiento/Velocidad de superficie.
+Intentado en `proyectoAbastecimiento_F4_lab.rsstn`; no operativo. Solo sobrevive un `CI_CintaSpike` parcial con Source sin referencia v?lida. El intento y su punto de continuaci?n est?n en WORKFLOW. Las cintas existentes son nativas. El intento de configurar la ruta f?sica del compa?ero qued? pendiente: el men? obtenido mediante teclado sobre la instancia del ?rbol solo mostr? colisiones; debe repetirse con el contexto correcto sobre la cinta o su subparte.
