@@ -4,7 +4,7 @@ Fecha: 28/12/2026. Estado: **implementado y probado en la copia de trabajo**. El
 
 ## Archivos
 
-- `../proyectoAbastecimiento_F_en_curso.rsstn`: copia de trabajo recuperada y guardada, 420720 bytes, SHA-256 `C6F2D73B45B56F786D7C2FD5C0A2CC1A58F5B684CEFB07284A3EBE7052119874`. Es el archivo versionado en la raíz del proyecto; no se duplica aquí.
+- `../proyectoAbastecimiento_F_en_curso.rsstn`: copia de trabajo recuperada y guardada, 424323 bytes, actualizada tras limpieza, SHA-256 `4A7EFBDD266508EEE65081C0342D8F38E02C38751C2D02D90041FF0BFAEE4124`. Es el archivo versionado en la raíz del proyecto; no se duplica aquí.
 - `EIO_VC_Tubos.cfg` y `EIO_VC_Montaje.cfg`: configuración EIO v8 cargada con RobotStudio → Controlador → Cargar parámetros. Los archivos de los controladores virtuales se guardaron también en `%TEMP%\opencode\rs_work\VC_backup_20261228` antes de modificarlos.
 - `conexiones_estacion_F3F.xlsx`: libro nativo de Station Logic exportado/importado con las 14 conexiones.
 - `VC_Tubos_Module1_F3F.mod` y `VC_Montaje_Module1_F3F.mod`: programas RAPID de prueba aplicados en los controladores virtuales. Sustituyen al `Module1` de tipo Home placeholder que solo contenía `MoveAbsJ` a Home y las variables persistentes F2.
@@ -49,10 +49,10 @@ Fecha: 28/12/2026. Estado: **implementado y probado en la copia de trabajo**. El
 
 - Los canales de **retorno** `doAttached → di…Acoplada` están cableados, pero no se llevó una pieza real al haz durante esta prueba RAPID. La comprobación en alto de esos tres retornos corresponde a la aceptación específica con pieza; no se afirma aquí.
 - El visionado de valores de las tarjetas de controlador en las capturas es limitado por el ancho; la evidencia principal son los bits de las tarjetas de los Smart Components bajo `SetDO`.
-- Queda la señal de estación `pruebaEstacion`, creada solo como residuo del ensayo para habilitar la exportación Excel inicial. No está conectada y debe eliminarse en la limpieza de la copia.
+- La señal de estación `pruebaEstacion` fue eliminada el 28/12/2026; el PIM guardado ya no la contiene y conserva las 14 conexiones.
 - Los programas RAPID son pruebas de E/S; no son el programa final de producción ni mueven piezas.
 - RobotStudio 2026 registró cierres inesperados durante la sesión; los avances se recuperaron con autoguardado y se guardó la copia final. El proyecto principal permanece intacto.
 
 ## F4
 
-No implementado en esta intervención. No hay todavía ningún Source/Queue/LinearMover/Sink ni cinta mínima en la estación. El siguiente paso es el spike de cinta en una copia separada.
+Intentado en `proyectoAbastecimiento_F4_lab.rsstn`; no operativo. Solo sobrevive un `CI_CintaSpike` parcial con Source sin referencia válida. El intento y su punto de continuación están en WORKFLOW. La ruta física del compañero no pudo configurarse sobre las cintas existentes porque su menú Física no ofreció Comportamiento/Velocidad de superficie.
