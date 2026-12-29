@@ -7,7 +7,34 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 28/12/2026 20:00 — leer primero
+## 0. ACTUALIZACIÓN 29/12/2026 11:50 — leer primero
+
+- **Fase 8d hecha: el robot de montaje gira por el lado del cambiador.** Trabajar sobre `proyectoAbastecimiento_F8d_trayectoria.rsstn` (453047 bytes, SHA-256 `70F3F0B15AF23B4C4A3179661E13C3A949FE434F628182C7D0AF9A079A192CCE`); copia en `backups/20261229_fase8d_trayectoria/`. Detalle en `docs/Fase8d_trayectoria/README.md`.
+- La bandeja para 468 mm más adelante (`LineSensor_3` en x=3066) y la plancha y el cojín intercambian su sitio en ella.
+- **`VC_Montaje` es compartido y su programa ha cambiado:** las estaciones 8c, 8b y anteriores necesitan que se cargue antes `docs/Fase8_robotMontaje/VC_Montaje.pgf`.
+- Si se mueve otra vez la parada, usar múltiplos de 7,2 mm (avance de la cinta por paso de simulación) y regenerar los puntos.
+- **Siguiente: fase 9, integración (esfuerzo 5).** No empezar sin indicación.
+- **Git:** el 29/12/2026 el usuario autorizó un commit local con las fases 8b, 8c y 8d. Ese commit y `b6acf9c` (fases 1 a 8) siguen sin subir a GitHub: tiene que hacerlo él con `git push origin main`. Para lo posterior, volver a pedir autorización.
+
+## 0.0. Actualización 29/12/2026 11:00 (fase 8c; la estación de trabajo ya no vale)
+
+- **Fase 8c hecha: dedos de las garras que se abren y cierran.** Trabajar sobre `proyectoAbastecimiento_F8c_dedos.rsstn` (452960 bytes, SHA-256 `EE78E04569C17EDBE2EE43D4CE4AA6A848C9AF668B41F8664718D6BB33B3A2A7`); copia en `backups/20261229_fase8c_dedos/`. Detalle en `docs/Fase8c_dedosGarra/README.md`.
+- Solo se mueve `dedo1`; `dedo2` hace de tope, porque el programa apoya ahí cada pieza. El recorrido depende de la pieza: si cambia un tamaño, hay que cambiarlo.
+- `dedo1` está marcado como no detectable por sensores a propósito.
+- Versión anterior, con dedos fijos: `proyectoAbastecimiento_F8b_curva.rsstn`. El RAPID y los controladores son los mismos en todas.
+- **Siguiente: fase 9, integración (esfuerzo 5).** No empezar sin indicación.
+- Los cambios de las fases 8b y 8c no están en Git, y el commit `b6acf9c` (fases 1 a 8) sigue sin subir a GitHub.
+
+## 0.0. Actualización 28/12/2026 22:40 (fase 8b; la estación de trabajo ya no vale)
+
+- **Fase 8b hecha: cinta curva a la salida de montaje.** Trabajar sobre `proyectoAbastecimiento_F8b_curva.rsstn` (449407 bytes, SHA-256 `B4D6F1B6DCB185E8856798FF569A5911349FEC0936709032B6F7D18A6C02A20C`); copia en `backups/20261228_fase8b_curva/`. Detalle en `docs/Fase8b_cintaCurva/README.md`.
+- `proyectoAbastecimiento_F4_cintas.rsstn` queda como versión anterior sin curva (fase 8), sin modificar; copia en `backups/20261228_antes_curva/`. Usa los mismos controladores.
+- `portabandejaCurva` está oculta a propósito: es lo que mueve la curva.
+- La rama remota `f4-cintas` es de un compañero y parte de otra estación. El usuario ha decidido trabajar solo con la local.
+- **Siguiente: fase 9, integración (esfuerzo 5).** No empezar sin indicación. Ampliación pendiente que interesa al usuario: dedos de las garras que se abran y cierren.
+- Los cambios de la fase 8b no están en Git.
+
+## 0.0. Actualización 28/12/2026 20:00 (fase 8; la estación de trabajo ya no vale)
 
 - **Fases 1 a 8 hechas.** Trabajar sobre `proyectoAbastecimiento_F4_cintas.rsstn` (439928 bytes, SHA-256 `4842DE6B1BD94B71F28D3BC4844634A8AB551BC9271913ABE2BBDC6624F094E4`). **Siguiente: fase 9, integración (esfuerzo 5).** No empezar sin indicación del usuario.
 - Reproducir ejecuta 2 bandejas de tubos (unos 2 min) y 6 vueltas de montaje con piezas reales (unos 6 min).

@@ -10,7 +10,35 @@
 
 
 
-## CORTE VIGENTE — 28/12/2026 20:00 (manda sobre todo lo demás)
+## CORTE VIGENTE — 29/12/2026 11:50 (manda sobre todo lo demás)
+
+> **Fases 1 a 8, 8b, 8c y 8d terminadas.** Estación de trabajo: `proyectoAbastecimiento_F8d_trayectoria.rsstn` (453047 bytes, SHA-256 `70F3F0B15AF23B4C4A3179661E13C3A949FE434F628182C7D0AF9A079A192CCE`), copia en `backups/20261229_fase8d_trayectoria/`; controlador en `backups/VC_Montaje_BACKUP_2026-12-29_F8d_trayectoria/`. Detalle en `docs/Fase8d_trayectoria/README.md`.
+
+- **El robot de montaje gira por el lado del cambiador.** La bandeja para con el centro en x=2,518 (`sensorBandejaPiezas` en x=3,066; antes 2,598) y la plancha y el cojín intercambian su sitio en ella. Sustituye a los valores de los cortes anteriores. La vuelta baja de 59 a 54,4 s.
+- **Las estaciones anteriores ya no encajan con el programa cargado en `VC_Montaje`.** Para usarlas, cargar antes `docs/Fase8_robotMontaje/VC_Montaje.pgf`.
+
+**Siguiente: fase 9, integración (esfuerzo 5).**
+
+## CORTE DE LA FASE 8c — 29/12/2026 11:00 (sustituido por el anterior)
+
+> **Fases 1 a 8, 8b y 8c terminadas.** Estación de trabajo: `proyectoAbastecimiento_F8c_dedos.rsstn` (452960 bytes, SHA-256 `EE78E04569C17EDBE2EE43D4CE4AA6A848C9AF668B41F8664718D6BB33B3A2A7`), copia en `backups/20261229_fase8c_dedos/`. Detalle en `docs/Fase8c_dedosGarra/README.md`. Las versiones anteriores quedan sin modificar.
+
+- **Dedos de las garras (D11):** `dedo1` cierra hasta la pieza antes de engancharla y abre al soltarla, en las dos garras, con recorrido según la pieza. El RAPID no cambia. La vuelta de montaje pasa de 58 a 59 s y la bandeja de tubos, de 58,5 a 62,5 s.
+- **Ampliaciones propuestas, sin empezar:** contadores y baliza, puesto de montaje al final de la curva.
+
+**Siguiente: fase 9, integración (esfuerzo 5).**
+
+## CORTE DE LA FASE 8b — 28/12/2026 22:40 (sustituido por el anterior)
+
+> **Fases 1 a 8 y 8b terminadas.** Estación de trabajo: `proyectoAbastecimiento_F8b_curva.rsstn` (449407 bytes, SHA-256 `B4D6F1B6DCB185E8856798FF569A5911349FEC0936709032B6F7D18A6C02A20C`), copia en `backups/20261228_fase8b_curva/`. Detalle en `docs/Fase8b_cintaCurva/README.md`. La versión sin curva es `proyectoAbastecimiento_F4_cintas.rsstn`, sin modificar.
+
+- **Cinta curva:** la bandeja de montaje llena ya no desaparece al final de la cinta recta; recorre una curva de 90° (`CI_CintaCurva`) y desaparece al final. La vuelta sigue en 58 s y el RAPID no cambia.
+- **Para la fase 9**, además de la tabla del corte anterior: incluir la curva en la prueba en continuo (validadas 3 bandejas seguidas).
+- **Ampliaciones propuestas, sin empezar:** dedos de las garras que se abren y cierran, contadores y baliza, puesto de montaje al final de la curva.
+
+**Siguiente: fase 9, integración (esfuerzo 5).**
+
+## CORTE DE LA FASE 8 — 28/12/2026 20:00 (sustituido por el anterior)
 
 > **Fases 1 a 8 terminadas.** Estación de trabajo: `proyectoAbastecimiento_F4_cintas.rsstn` (439928 bytes, SHA-256 `4842DE6B1BD94B71F28D3BC4844634A8AB551BC9271913ABE2BBDC6624F094E4`), copia en `backups/20261228_fase8_montaje/`; controlador en `backups/VC_Montaje_BACKUP_2026-12-28_F8_piezas/`. Detalle en `docs/Fase8_robotMontaje/README.md`. Las demás estaciones no se han modificado, pero comparten los controladores. Sin stage, commit ni push.
 
