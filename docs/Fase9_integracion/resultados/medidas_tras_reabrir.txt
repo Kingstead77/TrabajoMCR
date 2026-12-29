@@ -1,0 +1,33 @@
+duracion 210.2
+bandejaMotaje 4
+  para (6.0, 37.1, [2618.0, -1979.3, 415.0], 4, np.float64(50.400000000000006))
+  para (60.0, 91.3, [2618.0, -1979.3, 415.0], 4, np.float64(104.60000000000001))
+  para (114.1, 145.7, [2618.0, -1979.3, 415.0], 4, np.float64(158.9))
+  para (168.4, 200.2, [2618.0, -1979.3, 415.0], 4, np.float64(210.10000000000002))
+  intervalos entre llegadas [54.0, 54.1, 54.3]
+    ('cojin', (279.1, -227.4, 9.6)) 4
+    ('planchaMadera_6', (-332.5, -60.7, 10.0)) 4
+    ('reposabrazos_1', (-92.6, -450.0, 9.5)) 4
+    ('reposabrazos_1', (-92.6, -361.0, 9.5)) 4
+bandejaTubos 4
+  para (0.0, 54.7, [2084.6, -257.2, 412.0], 8, np.float64(70.3))
+  para (64.0, 117.5, [2084.6, -257.2, 412.0], 8, np.float64(133.20000000000002))
+  para (126.8, 180.4, [2084.6, -257.2, 412.0], 8, np.float64(196.0))
+  para (189.7, 210.1, [2084.6, -257.2, 412.0], 3, np.float64(210.10000000000002))
+  intervalos entre llegadas [64.0, 62.8, 62.9]
+    ('TuboMetal', (45.0, 11.0, 34.7)) 3
+    ('TuboMetal', (45.0, 48.5, 34.7)) 3
+    ('TuboMetal', (45.0, 86.0, 34.7)) 4
+    ('TuboMetal', (45.0, 123.5, 34.7)) 4
+    ('TuboMetal', (45.0, 161.0, 34.7)) 4
+    ('Varilla', (8.9, -89.5, 12.3)) 3
+    ('Varilla', (8.9, -28.5, 12.3)) 3
+    ('Varilla', (9.0, -59.0, 12.3)) 3
+cajas
+  aparece 43.0 fin 165.7 para [2176.0, -2154.0, 420.0] en AGV (45.1, [1324.0, -3246.0, 360.0])
+  aparece 97.2 fin 165.7 para [2176.0, -2154.0, 415.0] en AGV (106.2, [1324.0, -3246.0, 610.0])
+  aparece 151.5 fin 165.7 para [2176.0, -2154.0, 428.3] en AGV (153.7, [1324.0, -3246.0, 860.0])
+  aparece 206.1 fin 210.1 para None en AGV None
+Flexley_Mover_AMRP603__01 salidas 3 vueltas 3 t [63.9, 126.8, 189.6] [76.8, 139.6, 202.4] error al volver mm 0.0
+Flexley_Mover_AMRP603__01_2 salidas 1 vueltas 1 t [161.7] [169.7] error al volver mm 0.0
+objetos vivos [np.int64(11), np.int64(19), np.int64(18), np.int64(14)]

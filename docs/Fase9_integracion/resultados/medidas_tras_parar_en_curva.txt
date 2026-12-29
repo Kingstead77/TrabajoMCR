@@ -1,0 +1,26 @@
+duracion 79.1
+bandejaMotaje 2
+  para (6.0, 37.1, [2618.0, -1979.3, 415.0], 4, np.float64(50.400000000000006))
+  para (60.0, 79.1, [2618.0, -1979.3, 415.0], 2, np.float64(79.10000000000001))
+  intervalos entre llegadas [54.0]
+    ('cojin', (279.1, -227.4, 9.6)) 2
+    ('planchaMadera_6', (-332.5, -60.7, 10.0)) 2
+    ('reposabrazos_1', (-92.6, -450.0, 9.5)) 1
+    ('reposabrazos_1', (-92.6, -361.0, 9.5)) 1
+bandejaTubos 2
+  para (0.0, 54.1, [2084.6, -257.2, 412.0], 8, np.float64(69.8))
+  para (63.5, 79.1, [2084.6, -257.2, 412.0], 2, np.float64(79.10000000000001))
+  intervalos entre llegadas [63.5]
+    ('TuboMetal', (45.0, 11.0, 34.7)) 1
+    ('TuboMetal', (45.0, 48.5, 34.7)) 1
+    ('TuboMetal', (45.0, 86.0, 34.7)) 1
+    ('TuboMetal', (45.0, 123.5, 34.7)) 2
+    ('TuboMetal', (45.0, 161.0, 34.7)) 2
+    ('Varilla', (8.9, -89.5, 12.3)) 1
+    ('Varilla', (8.9, -28.5, 12.3)) 1
+    ('Varilla', (9.0, -59.0, 12.3)) 1
+cajas
+  aparece 43.0 fin 79.1 para [2176.0, -2154.0, 415.3] en AGV (52.1, [1324.0, -3246.0, 360.0])
+Flexley_Mover_AMRP603__01 salidas 1 vueltas 1 t [63.4] [76.2] error al volver mm 0.0
+Flexley_Mover_AMRP603__01_2 salidas 0 vueltas 0 t [] [] error al volver mm 0.0
+objetos vivos [np.int64(11), np.int64(19)]

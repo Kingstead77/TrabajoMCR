@@ -7,7 +7,18 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 29/12/2026 11:50 — leer primero
+## 0. ACTUALIZACIÓN 29/12/2026 13:45 — leer primero
+
+- **Las 9 fases están hechas.** Versión final: `proyectoAbastecimiento_F9_integracion.rsstn` (458452 bytes, SHA-256 `F8B22F950501B4460F1E7D30940FAE14E3D81E4D6C3D06B3DFB06D8E47FE6B32`); copia en `backups/20261229_fase9_integracion/`. Detalle en `docs/Fase9_integracion/README.md`; uso en `README.md`.
+- Reproducir funciona sin fin; se puede parar en cualquier punto y volver a arrancar.
+- **Los programas de `VC_Montaje` y `VC_Tubos` han cambiado y son compartidos.** Para abrir una estación anterior, cargar antes sus `.pgf` (tabla en el README de la fase 9).
+- `portaAGVTubos` y `portaAGVMontaje` están ocultos a propósito: son lo que mueven los viajes de los AGV. Igual que `portabandejaCurva` en la curva.
+- Nombres nuevos: `CI_Sensores`, `CI_GarraTubos`, `CI_Ventosa`, `CI_GarraMontaje` (antes `SmartComponent_2` a `_5`).
+- Al parar, un `LinearMover2` o `Rotator2` interrumpido continúa en el siguiente arranque sobre su último objeto, aunque se le vacíe. Por eso los movimientos actúan sobre un soporte y no sobre la pieza.
+- `proyectoAbastecimiento.rsstn` (entrega anterior) no se ha tocado. Decidir si se sustituye es cosa del usuario.
+- **Git:** el 29/12/2026 a las 13:40 el usuario autorizó el commit de la fase 9 y subir a `main` todo lo pendiente (`b6acf9c`, `56d8830` y ese commit). Para saber si ya está en GitHub: `git fetch` y `git status -sb`. Para lo posterior, volver a pedir autorización.
+
+## 0.0. Actualización 29/12/2026 11:50 (fase 8d; la estación de trabajo ya no vale)
 
 - **Fase 8d hecha: el robot de montaje gira por el lado del cambiador.** Trabajar sobre `proyectoAbastecimiento_F8d_trayectoria.rsstn` (453047 bytes, SHA-256 `70F3F0B15AF23B4C4A3179661E13C3A949FE434F628182C7D0AF9A079A192CCE`); copia en `backups/20261229_fase8d_trayectoria/`. Detalle en `docs/Fase8d_trayectoria/README.md`.
 - La bandeja para 468 mm más adelante (`LineSensor_3` en x=3066) y la plancha y el cojín intercambian su sitio en ella.

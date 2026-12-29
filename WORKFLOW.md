@@ -10,7 +10,19 @@
 
 
 
-## CORTE VIGENTE — 29/12/2026 11:50 (manda sobre todo lo demás)
+## CORTE VIGENTE — 29/12/2026 13:45 (manda sobre todo lo demás)
+
+> **Las 9 fases están terminadas.** Versión final: `proyectoAbastecimiento_F9_integracion.rsstn` (458452 bytes, SHA-256 `F8B22F950501B4460F1E7D30940FAE14E3D81E4D6C3D06B3DFB06D8E47FE6B32`), copia en `backups/20261229_fase9_integracion/`; controladores en `backups/VC_Montaje_BACKUP_2026-12-29_F9_integracion/` y `backups/VC_Tubos_BACKUP_2026-12-29_F9_integracion/`. Detalle en `docs/Fase9_integracion/README.md`; uso en `README.md`.
+
+- **Ciclo continuo de los dos flujos, sin fin:** 370 s seguidos con 7 bandejas de montaje, 6 de tubos, 5 viajes del AGV de tubos y 2 del de montaje, sin errores ni choques.
+- **Se puede parar en cualquier punto y volver a arrancar.** Probado con cada AGV en viaje, en el traspaso de la bandeja y en la curva.
+- **Corregido:** las barras atravesaban las puntas de los ganchos del rack, el reposabrazos rozaba su tope y la bandeja de tubos tocaba el travesaño.
+- **Nombres:** `CI_Sensores`, `CI_GarraTubos`, `CI_Ventosa` y `CI_GarraMontaje` sustituyen a `SmartComponent_2` a `_5`, que aparecen en los cortes anteriores.
+- **Los dos controladores han cambiado de programa.** Para abrir una versión anterior, ver la tabla de `docs/Fase9_integracion/README.md`.
+
+**Sin fases pendientes.** Ampliaciones propuestas, sin empezar: contadores y baliza, puesto de montaje al final de la curva.
+
+## CORTE DE LA FASE 8d — 29/12/2026 11:50 (sustituido por el anterior)
 
 > **Fases 1 a 8, 8b, 8c y 8d terminadas.** Estación de trabajo: `proyectoAbastecimiento_F8d_trayectoria.rsstn` (453047 bytes, SHA-256 `70F3F0B15AF23B4C4A3179661E13C3A949FE434F628182C7D0AF9A079A192CCE`), copia en `backups/20261229_fase8d_trayectoria/`; controlador en `backups/VC_Montaje_BACKUP_2026-12-29_F8d_trayectoria/`. Detalle en `docs/Fase8d_trayectoria/README.md`.
 
@@ -197,7 +209,7 @@
 | **6. AGVs (HECHA 28/12)** | Tubos: carga, giro a la izquierda, retorno. Montaje: salida con 3 cajas | 1, 4 | Ciclo completo sin que nada flote o caiga | Transferencia de bandeja con su carga | **3** |
 | **7. Cambio de herramienta (HECHA 28/12)** | Plan D2; empieza por una prueba con módulo desechable | Autorización del usuario | Tres ciclos ventosa-garra-ventosa sin deriva | Que Attacher no monte componentes raíz | **4** |
 | **8. Robot de montaje (HECHA 28/12)** | Ramas bandeja y caja, índice de cojines, conteo de cajas | 2, 3, 4, 6, 7 | Dos bandejas y tres cajas sin errores | Suma de cambiador, sensores y cinta | **5** |
-| **9. Integración** | Ciclo continuo, colisiones, reinicio, limpieza de nombres | todas | Tres ciclos de cada flujo | Dos VC simultáneos | **5** |
+| **9. Integración (HECHA 29/12)** | Ciclo continuo, colisiones, reinicio, limpieza de nombres | todas | Tres ciclos de cada flujo | Dos VC simultáneos | **5** |
 
 La fase 7 es independiente de la 2 a la 6 y puede adelantarse. Subir un nivel si la fase 2 obliga a cambiar el layout, o si en la 3 los flancos dan carreras entre señales.
 
@@ -226,11 +238,11 @@ La fase 7 es independiente de la 2 a la 6 y puede adelantarse. Subir un nivel si
 
 ### Pendiente / no terminado
 
-- [ ] **Spike F4:** falta crear plantilla física, configurar Source con referencia real, Timer/señal Execute, simular arrastre de copia visible a300 mm/s, segunda activación y Sink/retirada. `CI_CintaSpike` en F4 lab solo tiene Source parcial sin plantilla válida; no incluye Timer/LinearMover/Sink persistidos. **No se ha visto ninguna copia moverse.** Último intento de crear ortoedro terminó con cierre inesperado de RobotStudio sin cambio guardado.
-- [ ] **Cintas reales F4:** cintaMontaje con bandeja→2s→caja→2s→bandeja; cintaTubos con transferencia condicionada AGV; plantillas, sensores, Sink y signals. No iniciadas.
-- [ ] **F3-G:** aceptación global y prueba en alto de retornos doAttached con pieza real; opcional más piezas con ventosa.
-- [ ] **F3-D:** intercambio real no operativo. Plan D2 de módulos raíz propuesto, pendiente de autorización e inicio. No más intentos SetParent sobre anidados.
-- [ ] **F5 AGVs, F6 robot de tubos, F7 robot de montaje, F8 integración:** no iniciados. F7 completo depende de D.
+- [x] **Spike F4:** falta crear plantilla física, configurar Source con referencia real, Timer/señal Execute, simular arrastre de copia visible a300 mm/s, segunda activación y Sink/retirada. `CI_CintaSpike` en F4 lab solo tiene Source parcial sin plantilla válida; no incluye Timer/LinearMover/Sink persistidos. **No se ha visto ninguna copia moverse.** Último intento de crear ortoedro terminó con cierre inesperado de RobotStudio sin cambio guardado. **Descartado: se adoptó la vía cinemática (fase 1).**
+- [x] **Cintas reales F4:** cintaMontaje con bandeja→2s→caja→2s→bandeja; cintaTubos con transferencia condicionada AGV; plantillas, sensores, Sink y signals. No iniciadas. **Hecho en las fases 1 y 3.**
+- [x] **F3-G:** aceptación global y prueba en alto de retornos doAttached con pieza real; opcional más piezas con ventosa. **Hecho en las fases 4, 5 y 8.**
+- [x] **F3-D:** intercambio real no operativo. Plan D2 de módulos raíz propuesto, pendiente de autorización e inicio. No más intentos SetParent sobre anidados. **Hecho en la fase 7, sin el plan D2.**
+- [x] **F5 AGVs, F6 robot de tubos, F7 robot de montaje, F8 integración:** no iniciados. F7 completo depende de D. **Hecho en las fases 5 a 9.**
 
 ### Próximo hito recomendado
 
@@ -261,10 +273,10 @@ Continuar el laboratorio F4 desde la copia guardada: crear la plantilla física,
 - [x] **F3-B — Ventosa del robot de montaje:** `SmartComponent_4` (ID 7847) con `ventosa_4brazos`, lógica SR corregida y enlace `LineSensor -> Attacher.Child -> Detacher.Child`. Ensayo con `cajaCarton`: el sensor detecta la caja, `diAttach=1` activa `doAttached=1` y `diAttach=0` lo desactiva. El usuario confirmó que la sujeción con ventosa funciona correctamente.
 - [x] **F3-C — Garra del robot de montaje:** `SmartComponent_5` (ID 7864) con `garra_2`, LineSensor y lógica SR. Se normalizó la transform local de `garra_2` a identidad y el usuario validó el agarre/liberación con `reposabrazos_1`. En la estación principal figura en el flange mediante el Attachment 7873, en disposición de ensayo.
 - [x] **F3-E — Cinco planchas de madera reales:** `planchaMadera_2` … `planchaMadera_6` (ID 5243, 7875, 7877, 7879, 7881), creadas con Duplicar → Lineal → Mundo. Misma orientación y separación de 22 mm a lo largo de la normal local RowZ. Guardadas y verificadas en el PIM. No incluye todavía regeneración dinámica.
-- [ ] **F3-D — Intercambio de herramientas:** **NO operativo.** No hay que contar con él como hecho. La estación principal no contiene cambios de D; la copia `_D_en_curso` solo alcanza la infraestructura parcial descrita en 0.4.
+- [x] **F3-D — Intercambio de herramientas:** **NO operativo.** No hay que contar con él como hecho. La estación principal no contiene cambios de D; la copia `_D_en_curso` solo alcanza la infraestructura parcial descrita en 0.4. **Hecho en la fase 7.**
 - [x] **F3-F — E/S virtual del controlador:** implementada y probada en la copia `proyectoAbastecimiento_F_en_curso.rsstn` / `docs/F3F/`: 14 conexiones de estación, EIO virtuales en ambos controladores y programas RAPID de prueba ejecutados. Retornos `doAttached→di…Acoplada` cableados; falta llevar una pieza real al haz para comprobarlos en alto dentro de F3-G. El proyecto principal no se modificó.
-- [ ] **F3-G — Pruebas de aceptación globales:** pendientes. Las pruebas A/B/C/E anteriores son validaciones parciales, no la aceptación final de F3.
-- [ ] **Generación dinámica / reposición automática de piezas:** pendiente; las copias E son estáticas.
+- [x] **F3-G — Pruebas de aceptación globales:** pendientes. Las pruebas A/B/C/E anteriores son validaciones parciales, no la aceptación final de F3. **Hecho en las fases 4, 5 y 8.**
+- [x] **Generación dinámica / reposición automática de piezas:** pendiente; las copias E son estáticas. **Hecho en las fases 5 y 8.**
 
 ### 0.3 Detalle de las herramientas A/B/C
 
@@ -281,9 +293,9 @@ Continuar el laboratorio F4 desde la copia guardada: crear la plantilla física,
 - [x] `F_Apoyo_Garra`, ID 7883, creado con Modelado → Base de coordenadas. Pose original de `garra_2`: `RowT=[3.293,-3.662,0.946] m`.
 - [x] `F_Apoyo_Ventosa`, ID 7885, creado con la misma herramienta nativa. Postura vertical centrada en el extremo derecho: `RowT=[3.328741,-3.1087,0.9950002] m`. Su encaje se comprobó geométricamente contra los STL; no se llegó a probar dinámicamente.
 - [x] `CI_CambioHerramienta`, ID 7890, creado como CI nuevo con un Detacher (7891) y un Attacher (7892) añadidos desde la galería nativa.
-- [ ] Attacher/Detacher configurados y conectados: **no**. El CI no tiene señales ni lógica.
-- [ ] SetParent funcional: **no**. El CI de ensayo abandonado `CI_SetParent_EnsayoSinHijos` (ID 7887) y su hijo `SoltarVentosa` no deben usarse.
-- [ ] Intercambio ventosa → garra, garra → ventosa, programa RAPID o ciclos de aceptación: **ninguno ejecutado**.
+- [x] Attacher/Detacher configurados y conectados: **no**. El CI no tiene señales ni lógica. **Superado: el cambio real es `CI_CambioHerramienta` (fase 7).**
+- [x] SetParent funcional: **no**. El CI de ensayo abandonado `CI_SetParent_EnsayoSinHijos` (ID 7887) y su hijo `SoltarVentosa` no deben usarse. **No hizo falta.**
+- [x] Intercambio ventosa → garra, garra → ventosa, programa RAPID o ciclos de aceptación: **ninguno ejecutado**. **Hecho en la fase 7.**
 
 **Motivo del bloqueo:** las listas nativas de `SetParent.Child` y de Attacher/Detacher solo ofrecen objetos raíz; no permiten seleccionar las geometrías anidadas `ventosa_4brazos` (2526) ni `garra_2` (7829). Para D se propone el plan D2 de módulos raíz intercambiables, aún pendiente de autorización e inicio.
 
@@ -516,10 +528,10 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 - [x] **Guardar** la sesión abierta con las garras duplicadas y la ventosa conectada; copia de seguridad en `%TEMP%\opencode\rs_work\proyectoAbastecimiento_20261227_102833_pre-fase1.rsstn` (la estación original se guardó en `proyectoAbastecimiento.rsstn`).
 - [x] Crear la solución RobotWare con **Virtual Controller para el robot de tubos** (`VC_Tubos`) y otra con **Virtual Controller para el robot de montaje** (`VC_Montaje`). Se instaló **RobotWare para OmniCore 8.3.1** desde la galería de Complementos (no estaba instalado; sin él IRB 1300 no era seleccionable). Ambos VC en `C:\Users\mario\Documents\RobotStudio\Virtual Controllers\`.
 - [x] En cada controlador, una única tarea de movimiento `T_ROB1`. Mecanismo `..._01` → `VC_Tubos/T_ROB1/ROB_1`; mecanismo `..._01_2` → `VC_Montaje/T_ROB1/ROB_1`. Las tareas reales sustituyen a las dummy en el árbol RAPID.
-- [ ] Definir marcos de trabajo (`wobjdata`) por robot: estación, bandeja de tubos, bandeja de montaje, rack, pilas, cambiador, AGV de montaje. *(Pendiente; se abordará en F2/F3/F6.)*
+- [x] Definir marcos de trabajo (`wobjdata`) por robot: estación, bandeja de tubos, bandeja de montaje, rack, pilas, cambiador, AGV de montaje. *(Pendiente; se abordará en F2/F3/F6.)* **No hicieron falta: los puntos se dan respecto a la base de cada robot (`wobj0`).**
 - [x] Definir posiciones `Home` (MoveAbsJ) para ambos robots y guardarlas. **Placeholder validado:** `VAR jointtarget jHomeTubos := [[0,0,0,0,0,0],[9E9,…]]` y `jHomeMontaje` análogo, en sendos `Module1`; `main()` ejecuta `MoveAbsJ …\NoEOffs, v100, fine, tool0`. Ambos robots ejecutaron el programa y quedaron en ejes `[0,0,0,0,0,0]`. Las posiciones Home definitivas se ajustarán en F6/F7.
-- [ ] Renombrar a nombres funcionales: `cintaTubos`, `cintaMontaje`, `bandejaMontaje` (corregir errata), `agvTubos`, `agvMontaje`, `robotTubos`, `robotMontaje`, `pilaCojines`, `pilaPlanchas`, `pilaReposabrazos`, `cambiadorHerramientas`; distinguir las dos garras (`garraTubos`, `garraMontaje`) y `ventosaMontaje`. *(Pendiente; tarea de limpieza no bloqueante. Ojo: en el `.rsstn` guardado solo aparece una `garra` además de `ventosa_4brazos`; revisar si la segunda garra está pendiente de guardar/crear.)*
-- [ ] Eliminar restos (`mercedes_VITO`) y ordenar el árbol; reservar `SmartComponent_1` o eliminarlo. *(Pendiente; no bloqueante.)*
+- [ ] Renombrar a nombres funcionales: `cintaTubos`, `cintaMontaje`, `bandejaMontaje` (corregir errata), `agvTubos`, `agvMontaje`, `robotTubos`, `robotMontaje`, `pilaCojines`, `pilaPlanchas`, `pilaReposabrazos`, `cambiadorHerramientas`; distinguir las dos garras (`garraTubos`, `garraMontaje`) y `ventosaMontaje`. *(Pendiente; tarea de limpieza no bloqueante. Ojo: en el `.rsstn` guardado solo aparece una `garra` además de `ventosa_4brazos`; revisar si la segunda garra está pendiente de guardar/crear.)* **Hecho solo en los componentes inteligentes (fase 9); la geometría conserva sus nombres.**
+- [ ] Eliminar restos (`mercedes_VITO`) y ordenar el árbol; reservar `SmartComponent_1` o eliminarlo. *(Pendiente; no bloqueante.)* **`SmartComponent_1` eliminado en la fase 9; `mercedes_VITO` sigue, oculto.**
 - [x] Guardar versión de trabajo `proyectoAbastecimiento.rsstn` (27/12/2026 11:05:27; 180 480 bytes), con ambos VCs y los módulos aplicados.
 
 **Criterios de aceptación**
@@ -542,7 +554,7 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
   - `VC_Tubos/T_ROB1/Module1` (aplicado y verificado: «Módulo editado», 11:20:25): `PERS num nTubosMetal:=0; PERS num nVarillas:=0; PERS num nPiezasBandeja:=0; PERS num nBandejasTubos:=0; PERS bool bBandejaTubosLista:=FALSE; PERS num estadoCintaTubos:=0; PERS num estadoAGVTubos:=0;`.
   - `VC_Montaje/T_ROB1/Module1` (aplicado y verificado: «Módulo editado», 11:22:27): `PERS num nCojines:=0; PERS num nCajasAGV:=0; PERS num nBandejasMontaje:=0; PERS num nCajasTotales:=0; PERS num herramientaMontaje:=0; PERS bool bBandejaMontajeLista:=FALSE; PERS num estadoCintaMontaje:=0; PERS num estadoAGVMontaje:=0;`.
   - Codificación de estados documentada en los comentarios de los módulos (p. ej. `herramientaMontaje`: 0=ventosa, 1=garra; `estadoCinta…`: 0 parada, 1 marcha, 2 conBandeja, 3 conCaja, 4 desplazando; `estadoAGV…`: 0 enPosición/ausente, 1 cargando…).
-- [ ] Configurar la **E/S virtual de cada controlador** y su correspondencia con las señales de estación/Smart Components *(pendiente: implica crear los puntos de E/S en la configuración RobotWare de cada VC y enlazarlos; se hará al construir los CI de cintas/herramientas en F3/F4, donde tendrán destino físico)*:
+- [x] Configurar la **E/S virtual de cada controlador** y su correspondencia con las señales de estación/Smart Components *(pendiente: implica crear los puntos de E/S en la configuración RobotWare de cada VC y enlazarlos; se hará al construir los CI de cintas/herramientas en F3/F4, donde tendrán destino físico)*: **Hecho en las fases 4 a 8.**
   - `VC_Tubos`: sensores de bandeja de tubos (inicio/fin), sensor de AGV, salida de marcha de cinta de tubos, salidas de garra de tubos, salida de autorización de AGV.
   - `VC_Montaje`: `sensorBandejaPiezas`, `sensorCajaCarton`, salida de marcha de cinta de montaje, salida de ventosa, salida de garra de montaje, salida de AGV a empaquetado.
 - [x] Crear los **sensores de barrera** en la escena como un Smart Component `SmartComponent_2` con 5 bloques `LineSensor` (haces `Start→End` en mm) y salidas digitales ya cableadas:
@@ -574,18 +586,18 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Tareas**
 
 **A. Herramientas como Smart Components (guía 5.1 y 5.3)**
-- [ ] **CI_GarraTubos (robot de tubos):** a partir de la garra de este robot, crear CI y asociarlo al robot. Añadir lógica de apertura/cierre y de acople de piezas según la receta de la guía: `LineSensor` en la zona de agarre, `Attacher`, `Detacher`, `LogicRSLatch`, puerta `NOT`, señales digitales (`diAttach`/`doAttached` o equivalentes) conectadas a una salida digital del robot. Opcional: `JointMover` si se quiere animar dedos.
-- [ ] **CI_VentosaMontaje (robot de montaje, herramienta por defecto):** crear CI con la geometría de `ventosa_4brazos`, sensor de línea/volumen en la ventosa, Attacher/Detacher, latch/NOT y señal de vacío (`doVentosa` → entrada del CI). Ajustar el sensor para que detecte la pieza (plancha, cojín, caja) y no partes de la propia ventosa.
-- [ ] **CI_GarraMontaje (robot de montaje):** misma receta que la garra de tubos, usando la garra propia de este robot, con su señal digital (`doGarraMontaje`). Verificar que solo actúa cuando el robot de montaje la tiene montada.
-- [ ] **Cambio de herramienta del robot de montaje:** preparar `cambioHerramienta_2` con dos posiciones (ventosa / garra). Definir cómo se deja una y se toma la otra (lógica de cambio con Attacher/Detacher o equivalente); validar que al activar el CI de una herramienta esta queda realmente acoplada al flange y la otra en el soporte.
-- [ ] Probar cada CI por separado: activar con la salida digital del robot y comprobar que una pieza queda sujeta al mover el robot y se libera al desactivar.
+- [x] **CI_GarraTubos (robot de tubos):** a partir de la garra de este robot, crear CI y asociarlo al robot. Añadir lógica de apertura/cierre y de acople de piezas según la receta de la guía: `LineSensor` en la zona de agarre, `Attacher`, `Detacher`, `LogicRSLatch`, puerta `NOT`, señales digitales (`diAttach`/`doAttached` o equivalentes) conectadas a una salida digital del robot. Opcional: `JointMover` si se quiere animar dedos. **`CI_GarraTubos`, con dedo móvil desde la fase 8c.**
+- [x] **CI_VentosaMontaje (robot de montaje, herramienta por defecto):** crear CI con la geometría de `ventosa_4brazos`, sensor de línea/volumen en la ventosa, Attacher/Detacher, latch/NOT y señal de vacío (`doVentosa` → entrada del CI). Ajustar el sensor para que detecte la pieza (plancha, cojín, caja) y no partes de la propia ventosa. **`CI_Ventosa`.**
+- [x] **CI_GarraMontaje (robot de montaje):** misma receta que la garra de tubos, usando la garra propia de este robot, con su señal digital (`doGarraMontaje`). Verificar que solo actúa cuando el robot de montaje la tiene montada. **`CI_GarraMontaje`.**
+- [x] **Cambio de herramienta del robot de montaje:** preparar `cambioHerramienta_2` con dos posiciones (ventosa / garra). Definir cómo se deja una y se toma la otra (lógica de cambio con Attacher/Detacher o equivalente); validar que al activar el CI de una herramienta esta queda realmente acoplada al flange y la otra en el soporte. **`CI_CambioHerramienta` (fase 7).**
+- [x] Probar cada CI por separado: activar con la salida digital del robot y comprobar que una pieza queda sujeta al mover el robot y se libera al desactivar.
 
 **B. Objetos y utillaje**
-- [ ] **Tubos y varillas:** disponer en el rack **5 tubos de metal** y **3 varillas** por bandeja (plantillas/copias; definir stock/reposición). Confirmar qué geometría existente es cada familia (tubo más grueso vs varilla más fina). Añadir etiquetas únicas por tipo para que los sensores no se confundan.
-- [ ] **Pila de asientos:** sustituir el cojín único por una **pila de 5 cojines** con separación vertical conocida; preparar índice (0→4) y recarga. Alternativa ligera: plantilla + copias ocultas.
-- [ ] **Plancha de madera (respaldo) y reposabrazos:** definir el dispensador de plancha en posición fija (rampa con reposición) y los dos puntos de recogida de reposabrazos; revisar si `RampaTubos.rslib`/`TolvaAmarilla.rslib` sirven o hay que adaptar una rampa.
-- [ ] **Bandejas y cajas:** crear **plantillas** de `bandejaTubos`, `bandejaMontaje` y `cajaCarton`; corregir la geometría de la caja si es una lámina; definir puntos de agarre (ventosa) y apoyo. Las plantillas para `Source` suelen crearse invisibles (guía 5.2).
-- [ ] Revisar colisiones/detectabilidad y simplificar geometrías si pesan demasiado.
+- [x] **Tubos y varillas:** disponer en el rack **5 tubos de metal** y **3 varillas** por bandeja (plantillas/copias; definir stock/reposición). Confirmar qué geometría existente es cada familia (tubo más grueso vs varilla más fina). Añadir etiquetas únicas por tipo para que los sensores no se confundan.
+- [x] **Pila de asientos:** sustituir el cojín único por una **pila de 5 cojines** con separación vertical conocida; preparar índice (0→4) y recarga. Alternativa ligera: plantilla + copias ocultas. **La pila se repone al dejar el quinto.**
+- [x] **Plancha de madera (respaldo) y reposabrazos:** definir el dispensador de plancha en posición fija (rampa con reposición) y los dos puntos de recogida de reposabrazos; revisar si `RampaTubos.rslib`/`TolvaAmarilla.rslib` sirven o hay que adaptar una rampa.
+- [x] **Bandejas y cajas:** crear **plantillas** de `bandejaTubos`, `bandejaMontaje` y `cajaCarton`; corregir la geometría de la caja si es una lámina; definir puntos de agarre (ventosa) y apoyo. Las plantillas para `Source` suelen crearse invisibles (guía 5.2).
+- [x] Revisar colisiones/detectabilidad y simplificar geometrías si pesan demasiado.
 
 **Criterios de aceptación**
 - El robot de tubos coge y suelta un tubo/varilla con su garra (CI) en el punto medio.
@@ -604,20 +616,20 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 
 **Tareas**
 - [x] **Spike inicial (28/12, vía cinemática sin Queue):** montar una cinta mínima de prueba (plantilla → Source → Queue → LinearMover → Sink) y comprobar que se puede regular velocidad, arrancar/parar y desaparecer el objeto.
-- [ ] **Cinta de montaje (`cintaMontaje`):**
-  - [ ] Plantillas invisibles de bandeja de montaje y de caja de cartón; generar copias visibles con `Source`.
-  - [ ] Recorrido desde la zona de generación hasta la zona de detección (sensores) y hasta el final de cinta.
-  - [ ] **Bandeja:** el robot la detecta con `sensorBandejaPiezas` y **para la cinta** (la salida de marcha se desactiva). Al terminar el montaje, el robot reactiva la cinta; la bandeja avanza hasta el final y **desaparece** (`Sink`).
-  - [ ] **Caja:** **2 s después** de desaparecer la bandeja, aparece una caja nueva y avanza hasta ser detectada por `sensorCajaCarton`; el robot **para la cinta**, retira la caja y la coloca en el AGV.
-  - [ ] Cuando la caja queda colocada en el AGV, el robot **reactiva la cinta**; **2 s después** aparece una nueva bandeja; avanza hasta `sensorBandejaPiezas` y el robot la para. Repetir el ciclo.
-  - [ ] Implementar los retardos de **2 s** en tiempo de simulación y verificarlos.
-- [ ] **Cinta de tubos (`cintaTubos`):**
+- [x] **Cinta de montaje (`cintaMontaje`):**
+  - [x] Plantillas invisibles de bandeja de montaje y de caja de cartón; generar copias visibles con `Source`.
+  - [x] Recorrido desde la zona de generación hasta la zona de detección (sensores) y hasta el final de cinta.
+  - [x] **Bandeja:** el robot la detecta con `sensorBandejaPiezas` y **para la cinta** (la salida de marcha se desactiva). Al terminar el montaje, el robot reactiva la cinta; la bandeja avanza hasta el final y **desaparece** (`Sink`).
+  - [x] **Caja:** **2 s después** de desaparecer la bandeja, aparece una caja nueva y avanza hasta ser detectada por `sensorCajaCarton`; el robot **para la cinta**, retira la caja y la coloca en el AGV.
+  - [x] Cuando la caja queda colocada en el AGV, el robot **reactiva la cinta**; **2 s después** aparece una nueva bandeja; avanza hasta `sensorBandejaPiezas` y el robot la para. Repetir el ciclo.
+  - [x] Implementar los retardos de **2 s** en tiempo de simulación y verificarlos.
+- [x] **Cinta de tubos (`cintaTubos`):**
   - [x] Plantilla invisible de `bandejaTubos`; zona de carga (posición inicial actual x≈2.1) y zona de fin (junto al AGV de tubos).
-  - [ ] La bandeja está en carga hasta que el robot la llena; después el robot activa la cinta; la bandeja avanza y se detiene en `sensorBandejaTubosFin`.
+  - [x] La bandeja está en carga hasta que el robot la llena; después el robot activa la cinta; la bandeja avanza y se detiene en `sensorBandejaTubosFin`.
   - [x] (lógica validada; el traspaso físico al AGV es de la fase 6) Con `sensorAGVTubos` activo se autoriza la transferencia de la bandeja al AGV; si el AGV no está, la bandeja espera y no se transfiere.
   - [x] **Nueva bandeja de tubos:** cuando la bandeja actual ya está en el AGV y la cinta queda libre, aparece una nueva bandeja vacía en la carga (con la cinta parada).
-- [ ] Dejar cada CI con sus señales de entrada/salida claramente nombradas y documentadas.
-- [ ] Guardar `v0.3-cintas`.
+- [x] Dejar cada CI con sus señales de entrada/salida claramente nombradas y documentadas.
+- [x] Guardar `v0.3-cintas`. **Sustituido por una copia fechada por fase en `backups/`.**
 
 **Criterios de aceptación**
 - Con señales forzadas: la cinta arranca, transporta, para y el sensor correspondiente detecta el objeto.
@@ -635,16 +647,16 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Enfoque recomendado (guía diapositiva 141):** CI de emulación tipo `agv_simple` con una cadena de bloques `LinearMover2` y `Rotator2` disparada por una entrada digital (p. ej. `run_AGV`): avance recto → giro → avance → giro → …, con duraciones por tramo.
 
 **Tareas**
-- [ ] **AGV de tubos (`agvTubos`, `Flexley..._01`):**
-  - [ ] Posición de espera en el extremo de la cinta (x≈5.316). Señal de presencia `sensorAGVTubos`.
-  - [ ] Recibir la bandeja transferida por la cinta y apoyarla en su plataforma (z≈0.37 m).
-  - [ ] Salir de la célula **girando a la izquierda** (definir waypoints/ruta); regresar vacío para el siguiente ciclo.
-  - [ ] Al quedar la bandeja sobre el AGV y la cinta libre, emitir el evento que permite aparecer la nueva bandeja de tubos.
-- [ ] **AGV de montaje (`agvMontaje`, `Flexley..._02`):**
-  - [ ] Permanecer junto al robot de montaje (x≈1.324, y≈-3.247) mientras recibe cajas; altura de apoyo creciente según nº de cajas.
-  - [ ] A las **3 cajas**, salir hacia empaquetado; definir si regresa vacío y cuándo (D6).
-- [ ] Exponer señales de ocupación/disponibilidad para robots y cintas.
-- [ ] Probar con señales forzadas (sin robots): presencia→transferencia→salida→retorno; 3 cajas→salida.
+- [x] **AGV de tubos (`agvTubos`, `Flexley..._01`):**
+  - [x] Posición de espera en el extremo de la cinta (x≈5.316). Señal de presencia `sensorAGVTubos`.
+  - [x] Recibir la bandeja transferida por la cinta y apoyarla en su plataforma (z≈0.37 m).
+  - [x] Salir de la célula **girando a la izquierda** (definir waypoints/ruta); regresar vacío para el siguiente ciclo.
+  - [x] Al quedar la bandeja sobre el AGV y la cinta libre, emitir el evento que permite aparecer la nueva bandeja de tubos.
+- [x] **AGV de montaje (`agvMontaje`, `Flexley..._02`):**
+  - [x] Permanecer junto al robot de montaje (x≈1.324, y≈-3.247) mientras recibe cajas; altura de apoyo creciente según nº de cajas.
+  - [x] A las **3 cajas**, salir hacia empaquetado; definir si regresa vacío y cuándo (D6). **Regresa vacío.**
+- [x] Exponer señales de ocupación/disponibilidad para robots y cintas.
+- [x] Probar con señales forzadas (sin robots): presencia→transferencia→salida→retorno; 3 cajas→salida.
 
 **Criterios de aceptación**
 - AGV de tubos espera, recibe una bandeja, sale girando a la izquierda y vuelve vacío; bandeja y caja no flotan ni caen.
@@ -658,18 +670,18 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Objetivo:** programar el ciclo completo de llenado de una bandeja de tubos (5 tubos de metal + 3 varillas).
 
 **Tareas**
-- [ ] Validar alcance de todos los puntos del rack y de los 8 slots de la bandeja (si alguna esquina queda fuera, ajustar posición/orientación de bandeja/rack y documentarlo).
-- [ ] Definir el croquis de slots (D3b): posiciones y orientaciones de los 5 tubos de metal y las 3 varillas en la bandeja; el recorrido de los tubos de metal empieza por la zona **más cercana al robot**.
-- [ ] Crear targets de aproximación y agarre en el rack para tubo de metal y varilla, con la garra en el **punto medio** de la barra; aproximación vertical/retroceso seguro.
-- [ ] Definir el TCP/`tooldata` de `tGarraTubos` coherente con el punto de agarre central.
-- [ ] Programar en RAPID (módulo `mainTubos` o similar):
-  - [ ] `Home` al inicio/final.
-  - [ ] Esperar bandeja disponible (`sensorBandejaTubos`) y cinta parada.
-  - [ ] Colocar **primero los 5 tubos de metal**, del slot más cercano al robot hacia el siguiente; después **las 3 varillas**. Contadores/índices `nTubosMetal` (0…4) y `nVarillas` (0…2) o un índice único de 8 piezas.
-  - [ ] Activar cierre de garra (salida digital → CI de garra) en el agarre y apertura en el depósito; usar Attach/Detach del CI.
-  - [ ] Al terminar las 8 piezas: señal de bandeja completa y activar `cintaTubos`; volver a Home; preparar siguiente ciclo.
-  - [ ] Definir velocidades/zonas (`v…`, `z…`, `fine` en agarres/depósitos) y aproximaciones sin colisión.
-- [ ] Sincronizar estación↔RAPID y simular.
+- [x] Validar alcance de todos los puntos del rack y de los 8 slots de la bandeja (si alguna esquina queda fuera, ajustar posición/orientación de bandeja/rack y documentarlo).
+- [x] Definir el croquis de slots (D3b): posiciones y orientaciones de los 5 tubos de metal y las 3 varillas en la bandeja; el recorrido de los tubos de metal empieza por la zona **más cercana al robot**.
+- [x] Crear targets de aproximación y agarre en el rack para tubo de metal y varilla, con la garra en el **punto medio** de la barra; aproximación vertical/retroceso seguro.
+- [x] Definir el TCP/`tooldata` de `tGarraTubos` coherente con el punto de agarre central.
+- [x] Programar en RAPID (módulo `mainTubos` o similar): **En `Module1` y `MPosTubos` de `VC_Tubos`.**
+  - [x] `Home` al inicio/final.
+  - [x] Esperar bandeja disponible (`sensorBandejaTubos`) y cinta parada.
+  - [x] Colocar **primero los 5 tubos de metal**, del slot más cercano al robot hacia el siguiente; después **las 3 varillas**. Contadores/índices `nTubosMetal` (0…4) y `nVarillas` (0…2) o un índice único de 8 piezas.
+  - [x] Activar cierre de garra (salida digital → CI de garra) en el agarre y apertura en el depósito; usar Attach/Detach del CI.
+  - [x] Al terminar las 8 piezas: señal de bandeja completa y activar `cintaTubos`; volver a Home; preparar siguiente ciclo.
+  - [x] Definir velocidades/zonas (`v…`, `z…`, `fine` en agarres/depósitos) y aproximaciones sin colisión.
+- [x] Sincronizar estación↔RAPID y simular.
 
 **Criterios de aceptación**
 - Bandeja completa con **5 tubos de metal + 3 varillas** (8 piezas), en el orden y orientación definidos; el primer tubo de metal en la zona más cercana al robot; agarre a punto medio.
@@ -683,18 +695,18 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Objetivo:** programar el ciclo de montaje y la manipulación de cajas, con cambio de herramienta y control de cinta por sensores.
 
 **Tareas**
-- [ ] Validar alcance/colisiones de puntos: plancha de madera (respaldo), pila de cojines (5 niveles), bandeja de montaje (revisar esquinas lejanas), cambiador, agarre de cartón y depósito en AGV.
-- [ ] Targets con `tVentosaMontaje` (tool por defecto): plancha de madera, cojín indexado, slots de bandeja de montaje, caja en cinta y depósito en AGV.
-- [ ] Targets con `tGarraMontaje`: los dos reposabrazos y su depósito horizontal en bandeja.
-- [ ] Targets del cambiador: dejar ventosa / coger garra; dejar garra / recuperar ventosa.
-- [ ] Programar en RAPID (`mainMontaje`):
-  - [ ] `Home` con ventosa.
-  - [ ] Bucle de espera/escucha de sensores.
-  - [ ] **Rama bandeja:** al detectar `sensorBandejaPiezas`, **parar cinta** → colocar plancha de madera → coger cojín según índice y colocar → contar/actualizar cojín (recarga al sexto) → cambiador ventosa→garra → colocar dos reposabrazos → **activar `cintaMontaje`** → volver al cambiador y recuperar ventosa (simultáneo/encadenado a la activación) → Home.
-  - [ ] **Rama caja:** cuando la cinta esté en marcha y `sensorCajaCarton` detecte la caja, **parar cinta** → coger caja con ventosa → depositarla en el AGV (z según contador) → incrementar `nCajasAGV` → si llega a 3: señal de salida del AGV a empaquetado y reset del contador → **reactivar `cintaMontaje`** (para que a los 2 s aparezca la nueva bandeja) → Home.
-  - [ ] Gestionar explícitamente la secuenciación temporal: reactivación de cinta tras colocar caja → espera del sensor de bandeja; no asumir que la bandeja aparece instantáneamente.
-  - [ ] Módulos/rutinas auxiliares (`CambiarHerramientaR2`, `CogerCojin`, etc.) y constantes documentadas.
-- [ ] Sincronizar y simular ramas por separado y combinadas.
+- [x] Validar alcance/colisiones de puntos: plancha de madera (respaldo), pila de cojines (5 niveles), bandeja de montaje (revisar esquinas lejanas), cambiador, agarre de cartón y depósito en AGV.
+- [x] Targets con `tVentosaMontaje` (tool por defecto): plancha de madera, cojín indexado, slots de bandeja de montaje, caja en cinta y depósito en AGV.
+- [x] Targets con `tGarraMontaje`: los dos reposabrazos y su depósito horizontal en bandeja.
+- [x] Targets del cambiador: dejar ventosa / coger garra; dejar garra / recuperar ventosa.
+- [x] Programar en RAPID (`mainMontaje`): **En `Module1` y `MPosMontaje` de `VC_Montaje`.**
+  - [x] `Home` con ventosa.
+  - [x] Bucle de espera/escucha de sensores.
+  - [x] **Rama bandeja:** al detectar `sensorBandejaPiezas`, **parar cinta** → colocar plancha de madera → coger cojín según índice y colocar → contar/actualizar cojín (recarga al sexto) → cambiador ventosa→garra → colocar dos reposabrazos → **activar `cintaMontaje`** → volver al cambiador y recuperar ventosa (simultáneo/encadenado a la activación) → Home.
+  - [x] **Rama caja:** cuando la cinta esté en marcha y `sensorCajaCarton` detecte la caja, **parar cinta** → coger caja con ventosa → depositarla en el AGV (z según contador) → incrementar `nCajasAGV` → si llega a 3: señal de salida del AGV a empaquetado y reset del contador → **reactivar `cintaMontaje`** (para que a los 2 s aparezca la nueva bandeja) → Home.
+  - [x] Gestionar explícitamente la secuenciación temporal: reactivación de cinta tras colocar caja → espera del sensor de bandeja; no asumir que la bandeja aparece instantáneamente.
+  - [x] Módulos/rutinas auxiliares (`CambiarHerramientaR2`, `CogerCojin`, etc.) y constantes documentadas.
+- [x] Sincronizar y simular ramas por separado y combinadas.
 
 **Criterios de aceptación**
 - Bandeja de montaje completa: **plancha de madera + cojín + 2 reposabrazos** en su orden, con doble cambio de herramienta (ventosa→garra→ventosa).
@@ -710,14 +722,14 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 **Objetivo:** demostrar que la célula completa funciona como sistema y dejarla documentada.
 
 **Tareas**
-- [ ] Integrar todo y revisar el arranque: robots en Home, herramientas correctas (robot tubos con su garra; robot montaje con ventosa), bandejas/cajas/AGVs en su sitio, contadores a cero, cintas paradas.
-- [ ] Ejecutar simulación continua de varios ciclos (mínimo: 3 bandejas de tubos de 8 piezas, 3 bandejas de montaje y ≥3 cajas con salida del AGV). Medir tiempo de ciclo.
-- [ ] Configurar y ejecutar comprobaciones de colisión reales (robot vs vallado, cintas, racks, pilas, bandejas, cambiador, AGV) y de alcance/límites de ejes; corregir aproximaciones y zonas.
-- [ ] Verificar que las cintas no empujan piezas fuera de sitio, que los sensores no tienen falsos positivos y que lo transferido a AGV no flota ni cae.
-- [ ] Verificar de nuevo los retardos de 2 s y la aparición de nueva bandeja de tubos solo con la bandeja ya en el AGV.
-- [ ] Prueba de reinicio a mitad de ciclo: parar, resetear lógica/contadores y volver a arrancar; documentar el procedimiento.
-- [ ] Actualizar WORKFLOW (checkboxes, decisiones reales, mapa de señales, croquis de slots, tiempos), README de uso y versión final `v1.0`.
-- [ ] (Opcional) Mejoras: panel/HMI de estado, indicadores de producción, optimización de tiempos, variantes de receta, integración con fases posteriores.
+- [x] Integrar todo y revisar el arranque: robots en Home, herramientas correctas (robot tubos con su garra; robot montaje con ventosa), bandejas/cajas/AGVs en su sitio, contadores a cero, cintas paradas.
+- [x] Ejecutar simulación continua de varios ciclos (mínimo: 3 bandejas de tubos de 8 piezas, 3 bandejas de montaje y ≥3 cajas con salida del AGV). Medir tiempo de ciclo. **7 bandejas de montaje, 6 de tubos y dos salidas con 3 cajas en 370 s.**
+- [x] Configurar y ejecutar comprobaciones de colisión reales (robot vs vallado, cintas, racks, pilas, bandejas, cambiador, AGV) y de alcance/límites de ejes; corregir aproximaciones y zonas. **Con un comprobador externo y las mallas reales.**
+- [x] Verificar que las cintas no empujan piezas fuera de sitio, que los sensores no tienen falsos positivos y que lo transferido a AGV no flota ni cae. **La bandeja de tubos queda hundida 2-3 mm en los rodillos.**
+- [x] Verificar de nuevo los retardos de 2 s y la aparición de nueva bandeja de tubos solo con la bandeja ya en el AGV.
+- [x] Prueba de reinicio a mitad de ciclo: parar, resetear lógica/contadores y volver a arrancar; documentar el procedimiento. **Cuatro puntos de parada distintos; ver `README.md`.**
+- [x] Actualizar WORKFLOW (checkboxes, decisiones reales, mapa de señales, croquis de slots, tiempos), README de uso y versión final `v1.0`. **La versión final es `proyectoAbastecimiento_F9_integracion.rsstn`.**
+- [ ] (Opcional) Mejoras: panel/HMI de estado, indicadores de producción, optimización de tiempos, variantes de receta, integración con fases posteriores. **Hechos: cinta curva (8b) y dedos móviles (8c).**
 
 **Criterios de aceptación (Definition of Done global)**
 - Simulación continua reproducible durante al menos 3 ciclos completos de cada flujo, sin errores RAPID, sin colisiones no deseadas y sin objetos perdidos.
@@ -790,25 +802,24 @@ La célula modelada cubre lo que sale de Abastecimiento hacia Mecanizado (tubos 
 
 ## 8. Matriz de pruebas prevista
 
-| # | Prueba | Fase | Entrada / acción | Resultado esperado |
-|---|---|---|---|---|
-| T1 | Dos VC y Home | F1 | Ejecutar rutina Home en cada robot | Cada robot llega a Home en su VC, sin errores |
-| T2 | Sensor bandeja tubos | F2 | Colocar/quitar bandeja en carga | `sensorBandejaTubos` conmuta solo con la bandeja |
-| T3 | Sensores fin cinta/AGV | F2 | Mover bandeja al final / situar AGV | `sensorBandejaTubosFin` y `sensorAGVTubos` conmutan de forma independiente |
-| T4 | Sensores montaje | F2 | Colocar bandeja y luego caja en zona de detección | Cada sensor reconoce su objeto; no se confunden |
-| T5 | CI de herramientas (agarre) | F3 | Activar salida digital de garra/ventosa con pieza en zona | La pieza queda sujeta al mover el robot y se libera al desactivar |
-| T6 | Cambio de herramienta R2 | F3 | Robot de montaje deja ventosa, toma garra y vuelve | Herramienta y CI activos correctos; el robot de tubos conserva su garra |
-| T7 | Pila de cojines | F3/F7 | Extraer 6 cojines seguidos | Offsets Z bajan 5 niveles y se recarga al sexto |
-| T8 | Cinta de tubos y nueva bandeja | F4/F5 | Llenar bandeja → marcha → fin → transferir a AGV | Viaja a fin, espera si falta AGV; con AGV se transfiere y aparece nueva bandeja en carga |
-| T9 | Generador cinta montaje y retardos | F4 | Forzar desaparición de bandeja y colocar caja en AGV | Caja aparece exactamente 2 s tras desaparecer bandeja; nueva bandeja aparece 2 s después de colocar caja y reactivar cinta |
-| T10 | Robot para cinta por sensores | F4/F7 | Pasar bandeja / caja por sensores | El robot desactiva la salida de marcha al detectar; la reactiva cuando corresponde |
-| T11 | Transferencia AGV tubos y giro | F5 | Fin de cinta + AGV presente | Bandeja pasa al AGV; sin AGV no transfiere; AGV sale girando a la izquierda y regresa vacío |
-| T12 | AGV montaje 3 cajas | F5/F7 | Depositar 3 cajas | A la tercera se emite salida a empaquetado; contador vuelve a 0 |
-| T13 | Ciclo robot de tubos | F6 | Bandeja disponible | 5 tubos de metal (primero el más cercano al robot) + 3 varillas, agarre en punto medio; cinta arranca al final |
-| T14 | Ciclo robot de montaje (bandeja) | F7 | Bandeja detectada | Plancha de madera + cojín + 2 reposabrazos, doble cambio de herramienta, cinta reactivada |
-| T15 | Ciclo robot de montaje (caja) | F7 | Caja detectada tras 2 s | Robot para cinta, coge caja con ventosa, la coloca en AGV, cuenta y reactiva cinta |
-| T16 | Integración continua | F8 | ≥3 ciclos completos de cada flujo | Sin errores RAPID, sin colisiones; contadores, AGVs, retardos y reposiciones correctos |
-
+| # | Prueba | Fase | Entrada / acción | Resultado esperado | Superada en (hoja de ruta de 9 fases) |
+|---|---|---|---|---|---|
+| T1 | Dos VC y Home | F1 | Ejecutar rutina Home en cada robot | Cada robot llega a Home en su VC, sin errores | Fase 4 |
+| T2 | Sensor bandeja tubos | F2 | Colocar/quitar bandeja en carga | `sensorBandejaTubos` conmuta solo con la bandeja | Fase 2 y F4 |
+| T3 | Sensores fin cinta/AGV | F2 | Mover bandeja al final / situar AGV | `sensorBandejaTubosFin` y `sensorAGVTubos` conmutan de forma independiente | Fases 1 y 6 |
+| T4 | Sensores montaje | F2 | Colocar bandeja y luego caja en zona de detección | Cada sensor reconoce su objeto; no se confunden | Fase 3 |
+| T5 | CI de herramientas (agarre) | F3 | Activar salida digital de garra/ventosa con pieza en zona | La pieza queda sujeta al mover el robot y se libera al desactivar | Fases 4, 5 y 8 |
+| T6 | Cambio de herramienta R2 | F3 | Robot de montaje deja ventosa, toma garra y vuelve | Herramienta y CI activos correctos; el robot de tubos conserva su garra | Fase 7 |
+| T7 | Pila de cojines | F3/F7 | Extraer 6 cojines seguidos | Offsets Z bajan 5 niveles y se recarga al sexto | Fase 8 (repone al dejar el quinto) |
+| T8 | Cinta de tubos y nueva bandeja | F4/F5 | Llenar bandeja → marcha → fin → transferir a AGV | Viaja a fin, espera si falta AGV; con AGV se transfiere y aparece nueva bandeja en carga | Fases 1, 5 y 6 |
+| T9 | Generador cinta montaje y retardos | F4 | Forzar desaparición de bandeja y colocar caja en AGV | Caja aparece exactamente 2 s tras desaparecer bandeja; nueva bandeja aparece 2 s después de colocar caja y reactivar cinta | Fase 3: 2,0 s |
+| T10 | Robot para cinta por sensores | F4/F7 | Pasar bandeja / caja por sensores | El robot desactiva la salida de marcha al detectar; la reactiva cuando corresponde | Fases 4 y 8 |
+| T11 | Transferencia AGV tubos y giro | F5 | Fin de cinta + AGV presente | Bandeja pasa al AGV; sin AGV no transfiere; AGV sale girando a la izquierda y regresa vacío | Fase 6 |
+| T12 | AGV montaje 3 cajas | F5/F7 | Depositar 3 cajas | A la tercera se emite salida a empaquetado; contador vuelve a 0 | Fases 6 y 8 |
+| T13 | Ciclo robot de tubos | F6 | Bandeja disponible | 5 tubos de metal (primero el más cercano al robot) + 3 varillas, agarre en punto medio; cinta arranca al final | Fase 5 |
+| T14 | Ciclo robot de montaje (bandeja) | F7 | Bandeja detectada | Plancha de madera + cojín + 2 reposabrazos, doble cambio de herramienta, cinta reactivada | Fase 8 |
+| T15 | Ciclo robot de montaje (caja) | F7 | Caja detectada tras 2 s | Robot para cinta, coge caja con ventosa, la coloca en AGV, cuenta y reactiva cinta | Fase 8 |
+| T16 | Integración continua | F8 | ≥3 ciclos completos de cada flujo | Sin errores RAPID, sin colisiones; contadores, AGVs, retardos y reposiciones correctos | Fase 9: 7 bandejas de montaje, 6 de tubos, sin errores ni choques |
 ---
 
 ## 9. Riesgos y mitigaciones
@@ -1095,3 +1106,12 @@ Estado: solo planificacion. No ejecutar ningun paso de esta seccion hasta que el
 - **Pendiente de validar:** ciclo con piezas (fases 5 y 8), salida de AGV (6), cambio de herramienta (7).
 - **Copias de controladores:** `VC_*_BACKUP_2026-12-28*` (antes de la fase) y `*_F4_ensayo` (señales y ciclo en vacío; los programas finales están en `docs/Fase4_RAPID`).
 - **Archivo:** `proyectoAbastecimiento_F4_cintas.rsstn`, 415024 bytes, SHA-256 `EF9DC8F03469E97FBDB1BE882928CF5F81E9546B363A1231974DB74C4B43105E`.
+
+### 29/12/2026 12:00-13:45 — Fase 9: integración (COMPLETADA)
+
+- **Objetivo:** los dos flujos a la vez y sin fin, sin choques, con rearranque desde cualquier punto y la estación limpia.
+- **Cambios:** programas de los dos robots, movimiento de los dos AGV sobre soportes ocultos, comprobación de bandeja en el traspaso, elevación de la bandeja de tubos, nombres y componentes sin uso.
+- **Pruebas:** toma final de 370 s; cuatro paradas a mitad de ciclo con rearranque; cierre y reapertura.
+- **Intento descartado:** vaciar el objeto de cada movimiento con una cola al parar. El movimiento conserva el último objeto y el viaje sobrante seguía.
+- **Lección:** las comprobaciones de choques anteriores excluían la zona de recogida; al incluirla aparecieron los ganchos del rack.
+- **Archivo:** `proyectoAbastecimiento_F9_integracion.rsstn`, 458452 bytes, SHA-256 `F8B22F950501B4460F1E7D30940FAE14E3D81E4D6C3D06B3DFB06D8E47FE6B32`.
