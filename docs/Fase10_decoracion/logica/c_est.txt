@@ -1,0 +1,6 @@
+CI_CintaTubos,doEntregada,CI_PanelControl,diBandejaTubos
+CI_CintaMontaje,doBandejaFinal,CI_PanelControl,diBandejaMontaje
+VC_Montaje,doCajaEnAGV,CI_PanelControl,diCajaAGV
+CI_AGVMontaje,doEnPosicion,CI_PanelControl,diAGVListo
+CI_Sensores,sensorBandejaTubos,CI_PanelControl,diTubosTrabaja
+CI_CintaMontaje,doEnMarcha,CI_PanelControl,diCintaMontaje

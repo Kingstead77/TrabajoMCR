@@ -10,7 +10,18 @@
 
 
 
-## CORTE VIGENTE — 29/12/2026 13:45 (manda sobre todo lo demás)
+## CORTE VIGENTE — 30/12/2026 10:25 (manda sobre todo lo demás)
+
+> **Fases 1 a 9 y fase 10 (decoración, contadores y balizas) terminadas.** Versión final: `proyectoAbastecimiento_F10_decoracion.rsstn` (1513503 bytes, SHA-256 `CDB315A0ACB49F0B90FE945CB4A0EB23DBD7D4DD21CFC8C28B6B07419E7A09B7`), copia en `backups/20261230_fase10_decoracion/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase10_decoracion/README.md`; uso en `README.md`.
+
+- **Decoración:** suelo pintado, vallado, zona de empaquetado con la furgoneta, estantería de tubos, puesto de control, expositor y operario. Solo aspecto.
+- **`CI_PanelControl`:** contadores y dos balizas. Solo lee señales existentes.
+- **Pruebas:** dos tomas de 232 s, la segunda tras cerrar y reabrir, sin errores ni choques nuevos y con los tiempos de la fase 9.
+- **Sin comprobar:** el paso de 9 a 10 en los contadores (a los 9 min en montaje, 10 min y medio en tubos).
+
+**Siguiente, sin empezar:** puesto de montaje al final de la curva (sitio reservado, «SALIDA») y después Pack & Go.
+
+## CORTE DE LA FASE 9 — 29/12/2026 13:45 (sustituido por el anterior)
 
 > **Las 9 fases están terminadas.** Versión final: `proyectoAbastecimiento_F9_integracion.rsstn` (458452 bytes, SHA-256 `F8B22F950501B4460F1E7D30940FAE14E3D81E4D6C3D06B3DFB06D8E47FE6B32`), copia en `backups/20261229_fase9_integracion/`; controladores en `backups/VC_Montaje_BACKUP_2026-12-29_F9_integracion/` y `backups/VC_Tubos_BACKUP_2026-12-29_F9_integracion/`. Detalle en `docs/Fase9_integracion/README.md`; uso en `README.md`.
 

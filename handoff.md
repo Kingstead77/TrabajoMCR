@@ -7,7 +7,17 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 29/12/2026 13:45 — leer primero
+## 0. ACTUALIZACIÓN 30/12/2026 10:25 — leer primero
+
+- **Fase 10 hecha: decoración, contadores y balizas.** Trabajar sobre `proyectoAbastecimiento_F10_decoracion.rsstn` (1513503 bytes, SHA-256 `CDB315A0ACB49F0B90FE945CB4A0EB23DBD7D4DD21CFC8C28B6B07419E7A09B7`); copia en `backups/20261230_fase10_decoracion/`. Detalle en `docs/Fase10_decoracion/README.md`.
+- El RAPID y los controladores son los de la fase 9; la F9 queda como versión sin decorar, sin modificar.
+- Todo lo nuevo se llama `deco_*`, `luz_*` o `tambor_*`, más `CI_PanelControl`. La lógica solo lee señales existentes.
+- **Falta ver el paso de 9 a 10 en los contadores:** dejar la simulación 11 min y mirar el panel.
+- No cambiar conexiones del panel con una bandeja en la cinta: la luz se queda encendida (solución en el README de la fase).
+- **Siguiente:** puesto de montaje al final de la curva, versión sencilla, y después Pack & Go. No empezar sin indicación.
+- **Git:** el 30/12/2026 a las 10:21 el usuario autorizó el commit de la fase 10 en `main`. El push lo hace él con `git push origin main`; para saber si está subido, `git fetch` y `git status -sb`. Para lo posterior, volver a pedir autorización.
+
+## 0.0. Actualización 29/12/2026 13:45 (fase 9; la estación de trabajo ya no vale)
 
 - **Las 9 fases están hechas.** Versión final: `proyectoAbastecimiento_F9_integracion.rsstn` (458452 bytes, SHA-256 `F8B22F950501B4460F1E7D30940FAE14E3D81E4D6C3D06B3DFB06D8E47FE6B32`); copia en `backups/20261229_fase9_integracion/`. Detalle en `docs/Fase9_integracion/README.md`; uso en `README.md`.
 - Reproducir funciona sin fin; se puede parar en cualquier punto y volver a arrancar.
