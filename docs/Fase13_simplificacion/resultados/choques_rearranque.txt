@@ -1,0 +1,11 @@
+Counter({'fijo': 46, 'pieza': 22, 'R1': 10, 'R2': 7, 'GM': 3, 'V': 2, 'AGVT': 1, 'AGVM': 1}) dur 53.952
+instantes 1080 2 s
+('pieza/TuboMetal', 'fijo/rackTuberiasV2') n 3 tramos 3 [(3.65, 3.65, [1.088, 1.375, 0.911]), (10.3, 10.3, [1.1, 1.384, 0.912]), (17.0, 17.0, [1.095, 1.38, 0.912])]
+('pieza/planchaMadera_6', 'pieza/bandejaMotaje') n 1 tramos 1 [(14.7, 14.7, [2.409, -2.073, 0.425])]
+('pieza/cojin_8', 'pieza/cojin_7') n 1 tramos 1 [(18.7, 18.7, [2.282, -4.291, 0.679])]
+('pieza/cojin_8', 'pieza/bandejaMotaje') n 1 tramos 1 [(22.8, 22.8, [2.57, -2.19, 0.425])]
+('GM', 'pieza/reposabrazos_1') n 7 tramos 4 [(29.1, 29.15, [2.989, -4.015, 0.579]), (33.7, 33.7, [2.518, -2.449, 0.45]), (35.7, 35.8, [2.989, -4.014, 0.581])]
+('pieza/reposabrazos_1', 'fijo/stackReposabrazos_2') n 2 tramos 2 [(29.6, 29.6, [2.76, -4.11, 0.561]), (36.2, 36.2, [2.76, -4.109, 0.562])]
+('pieza/bandejaMotaje', 'pieza/planchaMadera_6') n 1 tramos 1 [(40.6, 40.6, [2.416, -2.073, 0.425])]
+('pieza/bandejaMotaje', 'pieza/cojin_8') n 1 tramos 1 [(40.6, 40.6, [2.577, -2.19, 0.425])]
+('pieza/Varilla', 'pieza/bandejaTubos') n 4 tramos 2 [(40.85, 40.9, [2.495, -0.29, 0.421]), (47.75, 47.8, [2.465, -0.321, 0.421])]
