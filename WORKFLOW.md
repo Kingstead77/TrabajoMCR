@@ -10,7 +10,17 @@
 
 
 
-## CORTE VIGENTE — 30/12/2026 10:25 (manda sobre todo lo demás)
+## CORTE VIGENTE — 02/01/2027 12:30 (manda sobre todo lo demás)
+
+> **Fases 1 a 11 terminadas.** Versión final: `proyectoAbastecimiento_F11_contador.rsstn` (1141049 bytes, SHA-256 `35957775870884F694FF95BA197572FBB0E7AEBA7EDB850C9482A950F3A956ED`), copia en `backups/20270102_fase11_contador/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase11_contador/README.md`.
+
+- **Contador digital:** una etiqueta de texto sustituye a los tambores. Ya no hay paso de 9 a 10 que controlar ni límite de 99.
+- **Eliminados:** estantería de tubos y zona de empaquetado. La furgoneta queda oculta.
+- **Descartado por el usuario:** el terminal único del 30/12/2026 (`backups/20261230_fase10b_terminal/`).
+
+**Siguiente, sin empezar:** el usuario quiere seguir ampliando la estación. Propuesto: puesto de montaje al final de la curva y después Pack & Go.
+
+## CORTE DE LA FASE 10 — 30/12/2026 10:25 (sustituido por el anterior)
 
 > **Fases 1 a 9 y fase 10 (decoración, contadores y balizas) terminadas.** Versión final: `proyectoAbastecimiento_F10_decoracion.rsstn` (1513503 bytes, SHA-256 `CDB315A0ACB49F0B90FE945CB4A0EB23DBD7D4DD21CFC8C28B6B07419E7A09B7`), copia en `backups/20261230_fase10_decoracion/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase10_decoracion/README.md`; uso en `README.md`.
 

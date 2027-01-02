@@ -7,12 +7,12 @@ Simulación de una célula con dos robots ABB IRB 1300, dos cintas y dos AGV. He
 
 ## Cómo ejecutarla
 
-1. Abrir `proyectoAbastecimiento_F10_decoracion.rsstn` y esperar a que los dos controladores estén en verde (abajo a la derecha).
+1. Abrir `proyectoAbastecimiento_F11_contador.rsstn` y esperar a que los dos controladores estén en verde (abajo a la derecha).
 2. Pestaña **Simulación**, **Reproducir**. No hay que tocar ninguna señal: funciona sin fin hasta pulsar **Parar**.
 
 Tiempos: una bandeja de tubos cada 63 s y una vuelta de montaje cada 54 s. El AGV de montaje sale a los 2 min 42 s y después cada tres vueltas.
 
-Las balizas se ponen en verde cuando el robot trabaja y en ámbar cuando espera la bandeja (tubos) o la cinta está en marcha (montaje). El panel del puesto de control cuenta bandejas de tubos, bandejas de montaje y cajas en el AGV.
+Las balizas se ponen en verde cuando el robot trabaja y en ámbar cuando espera la bandeja (tubos) o la cinta está en marcha (montaje). La etiqueta del puesto de control cuenta bandejas de tubos, bandejas de montaje y cajas en el AGV.
 
 `proyectoAbastecimiento_F9_integracion.rsstn` es la misma célula sin decoración, contadores ni balizas.
 

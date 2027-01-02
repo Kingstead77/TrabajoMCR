@@ -7,7 +7,16 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 30/12/2026 10:25 — leer primero
+## 0. ACTUALIZACIÓN 02/01/2027 12:30 — leer primero
+
+- **Fase 11 hecha: contador digital.** Trabajar sobre `proyectoAbastecimiento_F11_contador.rsstn` (1141049 bytes, SHA-256 `35957775870884F694FF95BA197572FBB0E7AEBA7EDB850C9482A950F3A956ED`); copia en `backups/20270102_fase11_contador/`. Detalle en `docs/Fase11_contador/README.md`.
+- Eliminadas la estantería y la zona de empaquetado; furgoneta oculta. El usuario descartó el terminal único del 30/12.
+- Al borrar un bloque de un componente inteligente, sus conexiones quedan rotas (en rojo) y hay que eliminarlas a mano.
+- Deshacer solo guarda 10 pasos, y las marcas no se pueden seleccionar ni borrar una vez creadas.
+- **Siguiente:** ampliaciones que indique el usuario. No empezar sin indicación.
+- **Git:** el 02/01/2027 el usuario autorizó el commit de la fase 11 en `main`; el push lo hace él. Para lo posterior, volver a pedir autorización.
+
+## 0.0. Actualización 30/12/2026 10:25 (fase 10; la estación de trabajo ya no vale)
 
 - **Fase 10 hecha: decoración, contadores y balizas.** Trabajar sobre `proyectoAbastecimiento_F10_decoracion.rsstn` (1513503 bytes, SHA-256 `CDB315A0ACB49F0B90FE945CB4A0EB23DBD7D4DD21CFC8C28B6B07419E7A09B7`); copia en `backups/20261230_fase10_decoracion/`. Detalle en `docs/Fase10_decoracion/README.md`.
 - El RAPID y los controladores son los de la fase 9; la F9 queda como versión sin decorar, sin modificar.

@@ -1,0 +1,3 @@
+CI_PanelControl,diCajaAGV,Counter_3,Increase
+CI_PanelControl,diAGVListo,Counter_3,Reset
+SimulationEvents,SimulationStarted,Counter_3,Reset
