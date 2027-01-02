@@ -10,7 +10,17 @@
 
 
 
-## CORTE VIGENTE — 02/01/2027 12:30 (manda sobre todo lo demás)
+## CORTE VIGENTE — 02/01/2027 13:20 (manda sobre todo lo demás)
+
+> **Fases 1 a 12 terminadas.** Versión final: `proyectoAbastecimiento_F12_seguridadAGV.rsstn` (1245935 bytes, SHA-256 `20DE2BECB077268BD4AA6C27782BB019D36A161E227EB97F6FAC22120EF63F3C`), copia en `backups/20270102_fase12_seguridadAGV/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase12_seguridadAGV/README.md`.
+
+- **Parada de seguridad del AGV de montaje:** se detiene con algo a menos de 1 m y sigue al despejarse. Un peatón cruza en la ida y en la vuelta.
+- **Recta del AGV:** de 3 a 5 m, pensando en unir la estación con la del grupo de empaquetado.
+- **Pruebas:** dos ciclos de unos 220 s, parada y rearranque en mitad del viaje, cierre y reapertura. Sin errores ni choques.
+
+**Siguiente, sin empezar:** lo que indique el usuario. Comentado: puesto de montaje al final de la curva, unión con la estación de empaquetado (sin confirmar) y Pack & Go al final.
+
+## CORTE DE LA FASE 11 — 02/01/2027 12:30 (sustituido por el anterior)
 
 > **Fases 1 a 11 terminadas.** Versión final: `proyectoAbastecimiento_F11_contador.rsstn` (1141049 bytes, SHA-256 `35957775870884F694FF95BA197572FBB0E7AEBA7EDB850C9482A950F3A956ED`), copia en `backups/20270102_fase11_contador/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase11_contador/README.md`.
 

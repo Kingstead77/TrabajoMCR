@@ -1,0 +1,4 @@
+LinearMover2,Object,LinearMover2_2,Object
+LinearMover2,Object,Rotator2,Object
+LinearMover2,Object,Rotator2_2,Object
+LinearMover2,Object,Positioner,Object

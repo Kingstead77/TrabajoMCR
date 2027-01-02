@@ -7,7 +7,17 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 02/01/2027 12:30 — leer primero
+## 0. ACTUALIZACIÓN 02/01/2027 13:20 — leer primero
+
+- **Fase 12 hecha: parada de seguridad del AGV de montaje, con peatón, y recta de 5 m.** Trabajar sobre `proyectoAbastecimiento_F12_seguridadAGV.rsstn` (1245935 bytes, SHA-256 `20DE2BECB077268BD4AA6C27782BB019D36A161E227EB97F6FAC22120EF63F3C`); copia en `backups/20270102_fase12_seguridadAGV/`. Detalle en `docs/Fase12_seguridadAGV/README.md`.
+- `LinearMover2` no se puede detener a mitad; para parar y seguir hay que usar `LinearMover` con `Execute`. Con distancia 0 termina al instante, sin esperar la duración.
+- Un enlace de propiedad recién importado no copia el valor que ya había: volver a asignar el origen.
+- Para probar el AGV sin esperar: con la simulación en marcha, pulsar `diSalir` dos veces en las propiedades de `CI_AGVMontaje`, pasados los primeros 8 s.
+- **Posible unión con la estación de empaquetado de otro grupo:** el final del AGV está en x = −4,33 m, y = −3,25 m. Falta saber qué estación tienen ellos y si es viable.
+- **Siguiente:** lo que indique el usuario. No empezar sin indicación.
+- **Git:** fases 11 (`36b0369`) y 12 con commit en `main`, autorizados por el usuario el 02/01/2027; falta `git push origin main` (lo hace él). Para lo posterior, volver a pedir autorización. No subir `estacionEmpaquetado/`: contiene archivos de licencia.
+
+## 0.0. Actualización 02/01/2027 12:30 (fase 11; la estación de trabajo ya no vale)
 
 - **Fase 11 hecha: contador digital.** Trabajar sobre `proyectoAbastecimiento_F11_contador.rsstn` (1141049 bytes, SHA-256 `35957775870884F694FF95BA197572FBB0E7AEBA7EDB850C9482A950F3A956ED`); copia en `backups/20270102_fase11_contador/`. Detalle en `docs/Fase11_contador/README.md`.
 - Eliminadas la estantería y la zona de empaquetado; furgoneta oculta. El usuario descartó el terminal único del 30/12.

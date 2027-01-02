@@ -1,0 +1,8 @@
+SimulationEvents,SimulationStarted,Positioner,Execute
+SimulationEvents,SimulationStarted,Timer,Reset
+SimulationEvents,SimulationStopped,Positioner,Execute
+Timer,Output,Positioner,Execute
+CI_Peaton,diCruzar,LinearMover2,Execute
+LinearMover2,Executed,Rotator2,Execute
+CI_Peaton,diVolver,LinearMover2_2,Execute
+LinearMover2_2,Executed,Rotator2_2,Execute

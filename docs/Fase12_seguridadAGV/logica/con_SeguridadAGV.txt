@@ -1,0 +1,2 @@
+PlaneSensor,SensorOut,CI_SeguridadAGV,doDelante
+PlaneSensor_2,SensorOut,CI_SeguridadAGV,doDetras

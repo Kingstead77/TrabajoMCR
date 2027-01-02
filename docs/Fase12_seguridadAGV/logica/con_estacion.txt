@@ -1,0 +1,4 @@
+CI_SeguridadAGV,doDelante,CI_AGVMontaje,diPersonaDelante
+CI_SeguridadAGV,doDetras,CI_AGVMontaje,diPersonaDetras
+CI_AGVMontaje,doSale,CI_Peaton,diCruzar
+CI_AGVMontaje,doLlega,CI_Peaton,diVolver
