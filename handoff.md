@@ -7,7 +7,24 @@
 
 ---
 
-## 0. ACTUALIZACIÓN 02/01/2027 13:20 — leer primero
+## 0. ACTUALIZACIÓN 02/01/2027 15:45 — leer primero
+
+- **Fase 14 hecha: «Diseño» en carpetas y nombres más claros.** Trabajar sobre `proyectoAbastecimiento_F14_organizada.rsstn` (1276794 bytes, SHA-256 `3B1B001F4B2654CDCCB2C9BF6833C9F7A4FA9522A077CC98B9121E6A1554DA7E`); copia en `backups/20270102_fase14_organizacion/`. Tabla de nombres antiguos y nuevos en `docs/Fase14_organizacion/README.md`; los documentos de fases anteriores usan los antiguos.
+- **Árbol:** mover arrastrando, nunca cortar y pegar. El buscador del árbol evita fallar de fila al renombrar. Una carpeta nueva se crea dentro de la seleccionada: quitar antes la selección.
+- **Programas de los controladores:** sin cambios, los de `docs/Fase13_simplificacion/rapid/`.
+- **Git:** fases 11 a 14 con commit en `main`, autorizados por el usuario el 02/01/2027; el `git push origin main` lo hace él. Para lo posterior, volver a pedir autorización. No subir `estacionEmpaquetado/`: contiene archivos de licencia.
+
+## 0.00. Actualización 02/01/2027 15:00 (fase 13; la estación de trabajo ya no vale)
+
+- **Fase 13 hecha: RAPID simplificado, objetos de trabajo y trayectorias visibles.** Trabajar sobre `proyectoAbastecimiento_F13_simplificada.rsstn` (1276434 bytes, SHA-256 `925CD699728F8504EDB8FD87D2DFE2172FE516ED7EF5E89B36ECCA8E98494E44`); copia en `backups/20270102_fase13_final/` (pasos 1 y 2 en `…_1_limpieza/` y `…_2_logica/`). Detalle en `docs/Fase13_simplificacion/README.md`.
+- **Programas cargados en los controladores:** los de `docs/Fase13_simplificacion/rapid/`. Deberían valer para F9 a F12 (mismas señales), sin probar.
+- **Siguiente:** lo que indique el usuario. Propuesto: prueba de unión con `estacionEmpaquetado/`.
+- **Sincronización:** tras cambiar el RAPID, «Sincronizar con estación». No usar «Sincronizar con RAPID»: la estación no guarda llamadas con parámetro, asignaciones ni `IF`. Las rutinas con parámetros no salen como trayectoria.
+- **Rearranque:** corregido el roce con el cambiador; `Inicializar` recoge el brazo antes de girar.
+- **Licencia de RobotStudio de este equipo:** Premium Educational, caduca el 16/01/2027.
+- **Git:** fases 11 y 12 con commit en `main`, falta `git push origin main` (lo hace el usuario). La fase 13 no tiene commit: el usuario pidió expresamente no hacerlo.
+
+## 0.0. Actualización 02/01/2027 13:20 (fase 12; la estación de trabajo ya no vale)
 
 - **Fase 12 hecha: parada de seguridad del AGV de montaje, con peatón, y recta de 5 m.** Trabajar sobre `proyectoAbastecimiento_F12_seguridadAGV.rsstn` (1245935 bytes, SHA-256 `20DE2BECB077268BD4AA6C27782BB019D36A161E227EB97F6FAC22120EF63F3C`); copia en `backups/20270102_fase12_seguridadAGV/`. Detalle en `docs/Fase12_seguridadAGV/README.md`.
 - `LinearMover2` no se puede detener a mitad; para parar y seguir hay que usar `LinearMover` con `Execute`. Con distancia 0 termina al instante, sin esperar la duración.

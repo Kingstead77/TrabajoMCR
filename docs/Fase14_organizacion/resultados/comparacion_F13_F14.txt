@@ -1,0 +1,15 @@
+elementos de primer nivel antes 78 faltan []
+elementos de primer nivel ahora 21
+nuevos [('AssemblyDef', ''), ('ComponentInstance', '6_Decoracion'), ('AssemblyDef', ''), ('ComponentInstance', '1_Zona_Tubos'), ('AssemblyDef', ''), ('ComponentInstance', '2_Zona_Montaje'), ('AssemblyDef', ''), ('ComponentInstance', '3_AGV'), ('AssemblyDef', ''), ('ComponentInstance', '4_Piezas'), ('AssemblyDef', ''), ('ComponentInstance', '5_Seguridad')] 12
+cambios de posicion/visibilidad/identidad []
+referencias perdidas [] 0
+referencias nuevas [] 0
+[1_Zona_Tubos] 3: base_robot_tubos (antes baseRobot), cinta_tubos (antes 950_4000_h2), estanteria_tubos (antes rackTuberiasV2)
+[2_Zona_Montaje] 9: base_robot_montaje (antes baseRobot_2), cambiador_herramienta (antes cambioHerramienta_2), cintaCurva_estructura, cintaCurva_rodillos, cinta_montaje (antes 950_4000_h2_3), pila_cojines (antes stackCojines_2), portabandejaCurva, rampa_planchas (antes stackRespaldos_2), soporte_reposabrazos (antes stackReposabrazos_2)
+[3_AGV] 4: AGV_montaje (antes Flexley_Mover_AMRP603__01_2), AGV_tubos (antes Flexley_Mover_AMRP603__01), portaAGVMontaje, portaAGVTubos
+[4_Piezas] 32: TuboMetal, TuboMetal_5, TuboMetal_6, TuboMetal_7, TuboMetal_8, TuboMetal_9, Varilla, Varilla_2, Varilla_3, Varilla_4, Varilla_5, Varilla_6, bandejaMontaje (antes bandejaMotaje), bandejaTubos, cajaCarton, cajaMontaje, cojin, cojin_4, cojin_6, cojin_7, cojin_8, planchaMadera_2, planchaMadera_3, planchaMadera_4, planchaMadera_5, planchaMadera_6, reposabrazos_1, reposabrazos_2, reposabrazos_3, reposabrazos_4, reposabrazos_5, reposabrazos_6
+[5_Seguridad] 9: deco_baliza_montaje, deco_baliza_tubos, deco_vallado, luz_ambar_montaje, luz_ambar_tubos, luz_verde_montaje, luz_verde_tubos, valla_1 (antes Fence_2500), valla_2 (antes Fence_2500_2)
+[6_Decoracion] 6: deco_control, deco_expositor, deco_operario, deco_peaton, deco_suelo, mercedes_VITO
+en la raiz: CI_AGVMontaje, CI_AGVTubos, CI_CambioHerramienta, CI_CintaCurva, CI_CintaMontaje, CI_CintaTubos, CI_GarraMontaje, CI_GarraTubos, CI_PanelControl, CI_Peaton, CI_SeguridadAGV, CI_Sensores, CI_Ventosa, IRB1300A_7_140__01, IRB1300A_7_140__01_2
+renombrados: 950_4000_h2 -> cinta_tubos, 950_4000_h2_3 -> cinta_montaje, baseRobot -> base_robot_tubos, baseRobot_2 -> base_robot_montaje, bandejaMotaje -> bandejaMontaje, Flexley_Mover_AMRP603__01 -> AGV_tubos, Flexley_Mover_AMRP603__01_2 -> AGV_montaje, rackTuberiasV2 -> estanteria_tubos, stackReposabrazos_2 -> soporte_reposabrazos, stackCojines_2 -> pila_cojines, stackRespaldos_2 -> rampa_planchas, cambioHerramienta_2 -> cambiador_herramienta, Fence_2500 -> valla_1, Fence_2500_2 -> valla_2
+attachments {'Attachment': 4} {'Attachment': 4}

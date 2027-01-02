@@ -7,7 +7,7 @@ Simulación de una célula con dos robots ABB IRB 1300, dos cintas y dos AGV. He
 
 ## Cómo ejecutarla
 
-1. Abrir `proyectoAbastecimiento_F12_seguridadAGV.rsstn` y esperar a que los dos controladores estén en verde (abajo a la derecha).
+1. Abrir `proyectoAbastecimiento_F14_organizada.rsstn` y esperar a que los dos controladores estén en verde (abajo a la derecha).
 2. Pestaña **Simulación**, **Reproducir**. No hay que tocar ninguna señal: funciona sin fin hasta pulsar **Parar**.
 
 Tiempos: una bandeja de tubos cada 63 s y una vuelta de montaje cada 54 s. El AGV de montaje sale a los 2 min 42 s y después cada tres vueltas.
@@ -24,21 +24,17 @@ Se puede pulsar **Parar** en cualquier momento y después **Reproducir**: todo e
 
 **Pausa** detiene la simulación sin perder el ciclo.
 
-## Ajustes
+## Dónde está cada cosa
 
-Están al principio de `Module1`, en cada controlador:
+La pestaña **Diseño** está ordenada en carpetas: zona de tubos, zona de montaje, AGV, piezas, seguridad y decoración. Fuera quedan los dos robots y los componentes inteligentes `CI_*`, que son la lógica de la célula. No mover las carpetas: moverían todo lo que contienen.
 
-| Variable | Valor | Para qué |
-|---|---|---|
-| `nBandejasObjetivo` | 0 | Bandejas por ejecución; 0 = sin fin |
-| `bEnsayoSinPieza` | FALSE | TRUE: recorre el ciclo sin coger piezas |
-| `bProbarAgarre` | FALSE | TRUE: solo prueba las herramientas |
-| `bProbarCambio` (montaje) | FALSE | TRUE: solo prueba el cambio de herramienta |
-| `bTraza` | FALSE | TRUE: guarda los ejes en un fichero de texto |
+## Trayectorias y puntos
+
+En la pestaña **Trayectorias y puntos** están los recorridos de los dos robots, en amarillo, y los puntos agrupados por puesto. Si se cambia el RAPID: **Sincronizar**, **Sincronizar con estación**. No usar **Sincronizar con RAPID**, porque podrían perderse partes del programa.
 
 ## Si algo no va
 
-- **Las piezas quedan fuera de sitio o el programa se para al arrancar:** los controladores son comunes a todas las copias de la estación. Cargar el programa que corresponde: pestaña **RAPID**, **Programa**, **Cargar programa**, `docs/Fase9_integracion/VC_Tubos.pgf` y `docs/Fase9_integracion/VC_Montaje.pgf`. Si pregunta por sincronizar con la estación, cancelar.
+- **Las piezas quedan fuera de sitio o el programa se para al arrancar:** los controladores son comunes a todas las copias de la estación. Cargar el programa que corresponde: pestaña **RAPID**, **Programa**, **Cargar programa**, `docs/Fase13_simplificacion/rapid/VC_Tubos.pgf` y `docs/Fase13_simplificacion/rapid/VC_Montaje.pgf`. Si pregunta por sincronizar con la estación, cancelar.
 - **Se abre una estación anterior:** cargar antes sus programas; la tabla está en `docs/Fase9_integracion/README.md`.
 - **Faltan piezas a la vista con la simulación parada:** es normal. Las plantillas están ocultas y las piezas aparecen al arrancar.
 

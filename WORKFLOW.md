@@ -10,7 +10,26 @@
 
 
 
-## CORTE VIGENTE — 02/01/2027 13:20 (manda sobre todo lo demás)
+## CORTE VIGENTE — 02/01/2027 15:45 (manda sobre todo lo demás)
+
+> **Fases 1 a 14 terminadas.** Versión final: `proyectoAbastecimiento_F14_organizada.rsstn` (1276794 bytes, SHA-256 `3B1B001F4B2654CDCCB2C9BF6833C9F7A4FA9522A077CC98B9121E6A1554DA7E`), copia en `backups/20270102_fase14_organizacion/`. Programas en `docs/Fase13_simplificacion/rapid/` (no cambian). Detalle en `docs/Fase14_organizacion/README.md`.
+
+- **Fase 14:** pestaña «Diseño» en seis carpetas y 14 nombres más claros. Identificadores, posiciones y las 417 conexiones, iguales que en la fase 13. Ciclo de 305 s, rearranque y reapertura correctos.
+- **Mover elementos a carpetas solo arrastrando**, nunca cortar y pegar. No mover las carpetas.
+- **Siguiente, sin empezar:** lo que indique el usuario. Fases 11 a 14 con commit en `main`; el `git push origin main` lo hace el usuario.
+
+## CORTE DE LA FASE 13 — 02/01/2027 15:00 (sustituido por el anterior)
+
+> **Fases 1 a 13 terminadas.** Versión final: `proyectoAbastecimiento_F13_simplificada.rsstn` (1276434 bytes, SHA-256 `925CD699728F8504EDB8FD87D2DFE2172FE516ED7EF5E89B36ECCA8E98494E44`), copia en `backups/20270102_fase13_final/`. Programas en `docs/Fase13_simplificacion/rapid/`. Detalle en `docs/Fase13_simplificacion/README.md`.
+
+- **Programas:** de 777 a 433 líneas (340 sin comentarios ni blancos). Mismo recorrido y tiempos, comprobado con 305 s grabados. El rearranque apenas roza nada.
+- **Puntos:** 37, respecto a 8 objetos de trabajo. Trayectorias visibles en la estación, y son las que se ejecutan.
+- **No usar «Sincronizar con RAPID»**, solo «Sincronizar con estación».
+- **Siguiente, sin empezar:** lo que indique el usuario. La fase 13 no tiene commit: el usuario pidió no hacerlo.
+- **Propuesto:** prueba de unión con la estación de empaquetado (`estacionEmpaquetado/`): RobotStudio 2026.4.1 y RobotWare 6.16.00, frente a 2026.3.1 y 8.3.1 aquí. No actualizar antes de cerrar la fase 13.
+- **Licencia de RobotStudio de este equipo:** Premium Educational, caduca el **16/01/2027**.
+
+## CORTE DE LA FASE 12 — 02/01/2027 13:20 (sustituido por el anterior)
 
 > **Fases 1 a 12 terminadas.** Versión final: `proyectoAbastecimiento_F12_seguridadAGV.rsstn` (1245935 bytes, SHA-256 `20DE2BECB077268BD4AA6C27782BB019D36A161E227EB97F6FAC22120EF63F3C`), copia en `backups/20270102_fase12_seguridadAGV/`. Usa los mismos programas y controladores que la fase 9. Detalle en `docs/Fase12_seguridadAGV/README.md`.
 
